@@ -306,6 +306,69 @@
       flex-shrink: 0;
     }
 
+    .nav-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 15px;
+      border-radius: 4px;
+      border: 1px solid var(--gold);
+      background: rgba(223, 192, 125, 0.14);
+      color: var(--gold);
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      transition: all 0.25s var(--ease);
+    }
+
+    .nav-cta-btn:hover {
+      background: var(--gold);
+      color: #07090C;
+    }
+
+    .mobile-subnav a.is-cta {
+      border-color: rgba(223, 192, 125, 0.65);
+      background: rgba(223, 192, 125, 0.16);
+      color: var(--gold);
+    }
+
+    .salon-cta-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+      padding: clamp(26px, 3.6vw, 40px) clamp(24px, 4vw, 44px);
+      margin-bottom: 52px;
+      border: 1px solid rgba(223, 192, 125, 0.42);
+      background: linear-gradient(115deg, rgba(223, 192, 125, 0.10) 0%, rgba(12, 16, 22, 0.88) 46%, rgba(14, 24, 34, 0.88) 100%);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.42);
+    }
+
+    .salon-cta-title {
+      font-family: var(--font-serif);
+      font-size: clamp(21px, 2.6vw, 29px);
+      font-weight: 600;
+      line-height: 1.38;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .salon-cta-desc {
+      font-size: 14px;
+      color: var(--ink-soft);
+      line-height: 1.75;
+      max-width: 680px;
+    }
+
+    .salon-cta-loc {
+      color: var(--gold);
+      font-weight: 500;
+    }
+
     /* 顶栏四端 Logo 快捷栏 */
     .social-strip {
       display: flex;
@@ -1644,6 +1707,8 @@
     }
 
     @media (max-width: 720px) {
+      .nav-cta-btn { display: none; }
+      .salon-cta-card .btn { width: 100%; }
       .social-strip { display: none; }
       .theater-grid { grid-template-columns: 1fr; }
       .person-feature { grid-template-columns: 1fr; }
@@ -1697,6 +1762,7 @@
       </nav>
 
       <div class="nav-right">
+        <a class="nav-cta-btn" href="https://docs.qq.com/form/page/DZnFNdm1Wd3NTWGlx" target="_blank" rel="noopener noreferrer" data-cursor="JOIN">留言 / 报名 ↗</a>
         <div class="social-strip" id="navSocialStrip" aria-label="官方平台入口"></div>
         <button class="menu-btn" id="menuBtn" type="button" aria-label="打开菜单">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -1714,6 +1780,7 @@
       <a href="#chapters"><span class="num">03</span>81章解构</a>
       <a href="#oracle"><span class="num">04</span>问·此刻</a>
       <a href="#voices"><span class="num">05</span>同行者</a>
+      <a class="is-cta" href="https://docs.qq.com/form/page/DZnFNdm1Wd3NTWGlx" target="_blank" rel="noopener noreferrer">留言·报名 ↗</a>
     </div>
   </nav>
 
@@ -1864,7 +1931,18 @@
         </div>
 
         <div class="voices-grid reveal" id="voicesGrid" aria-label="100位深圳同行者席位矩阵"></div>
-        <div class="seat-detail reveal" id="seatDetail"></div>
+        <div class="seat-detail reveal" id="seatDetail" style="margin-bottom:28px;"></div>
+
+        <div class="salon-cta-card reveal">
+          <div style="flex:1;min-width:260px;">
+            <div class="coord-label" style="margin-bottom:10px;">MESSAGE &amp; SALON · 留言与线下共读</div>
+            <h3 class="salon-cta-title">想参加深圳线下《道德经》读书会，或给我们留一句话？</h3>
+            <p class="salon-cta-desc">
+              <span class="salon-cta-loc">深圳 · 龙华红山地铁站 · 深圳图书馆北馆附近</span> ｜ 无论报名线下围桌共读、自荐嘉宾，还是留下你眼下的一个真实问题，都可以直接发给我们。
+            </p>
+          </div>
+          <a class="btn btn-gold" href="https://docs.qq.com/form/page/DZnFNdm1Wd3NTWGlx" target="_blank" rel="noopener noreferrer" style="padding:15px 28px;font-size:14.5px;flex-shrink:0;" data-cursor="WRITE">填写留言 / 报名读书会 ↗</a>
+        </div>
 
         <div style="margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
           <div class="coord-label" style="margin-bottom:0;">FOLLOW · 关注与收看</div>
