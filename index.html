@@ -31,7 +31,7 @@
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
       --max-w: 1240px;
-      --nav-h: 68px;
+      --nav-h: 76px;
     }
 
     *, *::before, *::after {
@@ -200,7 +200,7 @@
       margin-top: 16px;
     }
 
-    /* ---------------- 顶部极简导航栏 ---------------- */
+    /* ---------------- 顶部醒目导航栏 ---------------- */
     .top-nav {
       position: fixed;
       top: 0;
@@ -210,40 +210,41 @@
       z-index: 120;
       display: flex;
       align-items: center;
-      background: linear-gradient(180deg, rgba(7, 9, 12, 0.88) 0%, rgba(7, 9, 12, 0.56) 100%);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--hairline);
+      background: linear-gradient(180deg, rgba(7, 9, 12, 0.96) 0%, rgba(10, 14, 20, 0.88) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(223, 192, 125, 0.24);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.36);
     }
 
     .nav-inner {
       width: 100%;
-      max-width: 1360px;
+      max-width: 1380px;
       margin: 0 auto;
-      padding: 0 clamp(16px, 3.2vw, 36px);
+      padding: 0 clamp(16px, 3vw, 36px);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 18px;
     }
 
     .nav-brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       flex-shrink: 0;
     }
 
     .nav-avatar {
-      width: 30px;
-      height: 30px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       object-fit: cover;
-      border: 1px solid rgba(223, 192, 125, 0.48);
+      border: 1px solid rgba(223, 192, 125, 0.58);
     }
 
     .nav-logo-img {
-      height: 24px;
+      height: 28px;
       width: auto;
       object-fit: contain;
     }
@@ -251,30 +252,51 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: clamp(16px, 2.2vw, 30px);
-      font-size: 13px;
-      letter-spacing: 0.06em;
-      color: var(--ink-soft);
+      gap: clamp(8px, 1.4vw, 18px);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: rgba(237, 233, 224, 0.92);
     }
 
     .nav-links a {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 6px 0;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 4px;
       position: relative;
-      transition: color 0.25s var(--ease);
+      white-space: nowrap;
+      transition: color 0.25s var(--ease), background-color 0.25s var(--ease);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 3px;
+      height: 1.5px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.25s var(--ease);
     }
 
     .nav-links a .num {
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 12px;
+      font-weight: 600;
       color: var(--gold);
-      opacity: 0.8;
     }
 
     .nav-links a:hover {
-      color: var(--ink);
+      color: #FFFFFF;
+      background: rgba(223, 192, 125, 0.1);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
     }
 
     .nav-right {
@@ -288,37 +310,95 @@
     .social-strip {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
       padding-right: 4px;
     }
 
     .social-icon-btn {
-      width: 32px;
-      height: 32px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      border: 1px solid transparent;
+      border: 1px solid rgba(237, 233, 224, 0.16);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: var(--ink-soft);
+      color: rgba(237, 233, 224, 0.88);
       transition: color 0.25s var(--ease), border-color 0.25s var(--ease), background-color 0.25s var(--ease);
+    }
+
+    .social-icon-btn svg {
+      width: 18px;
+      height: 18px;
     }
 
     .social-icon-btn:hover {
       color: var(--gold);
-      border-color: var(--gold-dim);
-      background: rgba(223, 192, 125, 0.08);
+      border-color: var(--gold);
+      background: rgba(223, 192, 125, 0.12);
     }
 
     .menu-btn {
       display: none;
-      width: 36px;
       height: 36px;
-      border: 1px solid var(--hairline-strong);
+      padding: 0 12px;
+      gap: 6px;
+      font-size: 13px;
+      border: 1px solid rgba(223, 192, 125, 0.4);
       border-radius: 4px;
       align-items: center;
       justify-content: center;
       color: var(--ink);
+      background: rgba(223, 192, 125, 0.08);
+    }
+
+    /* 窄屏/手机端吸顶横向 5 板块快捷导航条 */
+    .mobile-subnav {
+      display: none;
+      position: fixed;
+      top: var(--nav-h);
+      left: 0;
+      right: 0;
+      z-index: 115;
+      background: rgba(7, 10, 14, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--hairline);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .mobile-subnav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mobile-subnav-inner {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      min-width: 100%;
+    }
+
+    .mobile-subnav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: rgba(237, 233, 224, 0.9);
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .mobile-subnav a .num {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--gold);
     }
 
     /* 手机抽屉菜单 */
@@ -1545,8 +1625,6 @@
 
     /* ---------------- 响应式断点（电脑端 + 手机端精调） ---------------- */
     @media (max-width: 1080px) {
-      .nav-links { display: none; }
-      .menu-btn { display: inline-flex; }
       .theater-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .people-showcase { grid-template-columns: 1fr; }
       .quick-clips-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1554,6 +1632,15 @@
       .matrix-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .voices-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); }
       .long-video-box { grid-template-columns: 1fr; }
+      .nav-links { font-size: 14px; gap: 6px; }
+      .nav-links a { padding: 7px 8px; }
+    }
+
+    @media (max-width: 920px) {
+      .nav-links { display: none; }
+      .menu-btn { display: inline-flex; }
+      .mobile-subnav { display: block; }
+      .hero { padding-top: calc(var(--nav-h) + 74px); }
     }
 
     @media (max-width: 720px) {
@@ -1606,17 +1693,29 @@
         <a href="#people"><span class="num">02</span>人·人物专访</a>
         <a href="#chapters"><span class="num">03</span>经·81章解构</a>
         <a href="#oracle"><span class="num">04</span>问·此时此刻</a>
-        <a href="#voices"><span class="num">05</span>席·同行与矩阵</a>
+        <a href="#voices"><span class="num">05</span>席·同行者</a>
       </nav>
 
       <div class="nav-right">
         <div class="social-strip" id="navSocialStrip" aria-label="官方平台入口"></div>
         <button class="menu-btn" id="menuBtn" type="button" aria-label="打开菜单">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <span>导航</span>
         </button>
       </div>
     </div>
   </header>
+
+  <!-- 手机/窄屏端吸顶横向 5 板块快捷导航条 -->
+  <nav class="mobile-subnav" aria-label="快速板块导航">
+    <div class="mobile-subnav-inner">
+      <a href="#theaters"><span class="num">01</span>命题剧场</a>
+      <a href="#people"><span class="num">02</span>人物专访</a>
+      <a href="#chapters"><span class="num">03</span>81章解构</a>
+      <a href="#oracle"><span class="num">04</span>问·此刻</a>
+      <a href="#voices"><span class="num">05</span>同行者</a>
+    </div>
+  </nav>
 
   <!-- 手机端全屏导航抽屉 -->
   <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
