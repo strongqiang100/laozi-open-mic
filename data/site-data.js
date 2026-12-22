@@ -17,19 +17,17 @@ window.LAOZI_DATA = {
     avatar: "assets/avatar.jpg"
   },
 
-  /* 四端官方矩阵（同时提供直达超链接、官方二维码卡片与一键复制账号ID） */
+  /* 官方关注渠道 */
   platforms: [
     {
       id: "wechat",
       name: "微信视频号",
       account: "深圳道德经读书会",
-      idLabel: "视频号名称",
+      idLabel: "视频号",
       idValue: "深圳道德经读书会",
-      role: "私域深读与精华思辨",
-      desc: "适合直接转发给合伙人、同事与同频书友；手机微信长按识别二维码即可直达。",
+      role: "精华思辨 · 私域共读",
       url: "",
-      qr: "assets/qr/wechat.jpg",
-      badge: "扫码关注"
+      qr: "assets/qr/wechat.jpg"
     },
     {
       id: "bilibili",
@@ -37,23 +35,19 @@ window.LAOZI_DATA = {
       account: "老子开麦道德经深读局",
       idLabel: "UID",
       idValue: "3706926418364418",
-      role: "无广告长片与完整圆桌",
-      desc: "49 分钟完整典藏版对谈、电影级概念片与全系列高清切片，点击可直达空间。",
+      role: "完整圆桌 · 深度长片",
       url: "https://space.bilibili.com/3706926418364418",
-      qr: "assets/qr/bilibili.jpg",
-      badge: "直达空间 ↗"
+      qr: "assets/qr/bilibili.jpg"
     },
     {
       id: "douyin",
       name: "抖音",
-      account: "@老子开麦｜道德经深读局",
+      account: "老子开麦｜道德经深读局",
       idLabel: "抖音号",
       idValue: "53681017907",
-      role: "高频锐利交锋切片",
-      desc: "3 分钟商业、感情、人性真两难现场交锋，保存图片或复制抖音号即可搜索。",
+      role: "商业交锋 · 锐利切片",
       url: "",
-      qr: "assets/qr/douyin.jpg",
-      badge: "复制抖音号"
+      qr: "assets/qr/douyin.jpg"
     },
     {
       id: "xhs",
@@ -61,11 +55,9 @@ window.LAOZI_DATA = {
       account: "老子开麦｜道德经深读局",
       idLabel: "小红书号",
       idValue: "841662893",
-      role: "深圳同城与线下共读",
-      desc: "不讲鸡汤，不谈玄学。图文金句与深圳线下读书会每期招募信息同步发布。",
+      role: "深圳同城 · 线下共读",
       url: "",
-      qr: "assets/qr/xhs.jpg",
-      badge: "复制小红书号"
+      qr: "assets/qr/xhs.jpg"
     }
   ],
 
@@ -264,7 +256,7 @@ window.LAOZI_DATA = {
         duration: "48:58",
         cover: "assets/ep01/ep01-09.jpg",
         bvid: "",
-        statusLabel: "即将上线 B 站",
+        statusLabel: "即将呈现",
         desc: "五个避不开的现实命题一次聊透：从龙华到平安中心的导航隐喻，到亲弟弟创业三年回去打工、年干 8000 万的工厂、凌晨三点失眠，以及唐僧扫塔的日常心法。",
         chapters: [
           { time: "00:16", title: "第一幕｜什么是合道？龙华到平安中心的导航隐喻" },
