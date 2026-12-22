@@ -11,7 +11,7 @@ window.LAOZI_DATA = {
     subtitle: "道德经深读局",
     slogan: "在最快的深圳，慢读最老的《道德经》",
     mantra: "不造神 · 不演戏 · 只聊真实两难",
-    domain: "laozitalk.com",
+    domain: "",
     repoUrl: "https://github.com/strongqiang100/laozi-open-mic",
     logo: "assets/logo-gold.png",
     avatar: "assets/avatar.jpg"
