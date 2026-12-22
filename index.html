@@ -1108,82 +1108,115 @@
       margin-bottom: 64px;
     }
 
-    /* 大型网站级四端矩阵展墙（二维码直观展示 + 直达超链接 + 一键复制） */
+    /* 正规网站级紧凑关注矩阵（1:1 纯净方码 + 极简圆形图标按钮） */
     .matrix-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 20px;
+      gap: 16px;
     }
 
     .matrix-card {
       display: flex;
-      flex-direction: column;
-      border: 1px solid var(--hairline-strong);
-      background: rgba(12, 16, 22, 0.78);
-      padding: 22px 20px;
-      transition: border-color 0.3s var(--ease), transform 0.3s var(--ease);
+      align-items: center;
+      gap: 14px;
+      border: 1px solid var(--hairline);
+      background: rgba(11, 15, 20, 0.72);
+      padding: 14px;
+      transition: border-color 0.3s var(--ease), background-color 0.3s var(--ease);
+      min-width: 0;
     }
 
     .matrix-card:hover {
-      border-color: var(--gold);
-      transform: translateY(-3px);
-    }
-
-    .matrix-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .matrix-platform {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-serif);
-      font-size: 18px;
-      font-weight: 600;
+      border-color: var(--gold-dim);
+      background: rgba(16, 22, 30, 0.86);
     }
 
     .matrix-qr-box {
+      width: 84px;
+      height: 84px;
+      flex-shrink: 0;
       background: #FFFFFF;
-      padding: 10px;
-      margin-bottom: 14px;
-      aspect-ratio: 3 / 4;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      border-radius: 6px;
+      padding: 4px;
+      border: 1px solid rgba(223, 192, 125, 0.24);
       overflow: hidden;
       cursor: zoom-in;
+      transition: transform 0.25s var(--ease);
+    }
+
+    .matrix-qr-box:hover {
+      transform: scale(1.04);
     }
 
     .matrix-qr-box img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
+      border-radius: 3px;
     }
 
-    .matrix-role {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      letter-spacing: 0.1em;
+    .matrix-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 82px;
+      gap: 6px;
+    }
+
+    .matrix-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .matrix-platform {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .matrix-action-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--hairline-strong);
+      color: var(--ink-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.22s var(--ease);
+    }
+
+    .matrix-action-icon:hover {
+      border-color: var(--gold);
       color: var(--gold);
-      margin-bottom: 6px;
+      background: rgba(223, 192, 125, 0.1);
     }
 
     .matrix-account {
-      font-size: 13.5px;
-      color: var(--ink);
-      font-weight: 500;
-      margin-bottom: 6px;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .matrix-desc {
-      font-size: 12.5px;
+    .matrix-id {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
       color: var(--muted);
-      line-height: 1.65;
-      margin-bottom: 16px;
-      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* ---------------- 页脚 ---------------- */
@@ -1533,7 +1566,9 @@
       .oracle-panel { grid-template-columns: 1fr; }
       .oracle-input-side { border-right: none; border-bottom: 1px solid var(--hairline); }
       .matrix-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-      .matrix-card { padding: 14px 12px; }
+      .matrix-card { flex-direction: column; align-items: flex-start; padding: 14px; gap: 12px; }
+      .matrix-qr-box { width: 88px; height: 88px; }
+      .matrix-body { width: 100%; min-height: auto; }
       .matrix-platform { font-size: 14px; }
       .theater-act { grid-template-columns: 1fr; gap: 8px; }
       .theater-analysis-grid { grid-template-columns: 1fr; }
@@ -1632,7 +1667,7 @@
             <h2 class="display-title">暴雨落在深圳，<br>老子只留一句话。</h2>
           </div>
           <p class="section-lead">
-            点进任意一个现代真实处境，进入雨夜沉浸剧场。不背古文，不灌鸡汤——看经典在失控、内耗、低谷与执念面前，到底怎么成立、又在何时不成立。看完可随时退回主线，继续进入下一幕。
+            深圳的夜晚不缺道理，缺一句在暴雨里听得进去的话。六个现实切口，六场深夜独白。
           </p>
         </div>
 
@@ -1649,7 +1684,7 @@
             <h2 class="display-title">每周一张桌子，<br>把真话录进档案。</h2>
           </div>
           <p class="section-lead">
-            每一位嘉宾沉淀为独立专访档案：1 支完整长片 + 8 至 15 支主题切片。第一期 <strong>NO.01 · Stone 哥</strong> 已开启连载，首支 B 站视频已可直接点开无广告观看。
+            不设脚本，不演通透。每周一张茶桌，把商业起伏与人生两难录进真实档案。
           </p>
         </div>
 
@@ -1667,14 +1702,13 @@
             <h2 class="display-title">五千言，八十一座坐标。</h2>
           </div>
           <p class="section-lead">
-            点击任意章节进入精读视窗。金色圆点标记的是已完成「深圳实战转译 + 反证边界 + 现场切片关联」的重点章节，其余章节将随每周共读持续点亮。
+            八十一章，不是古书目录，而是八十一枚校准现实的坐标。
           </p>
         </div>
 
         <div class="chapters-grid reveal" id="chaptersGrid"></div>
         <div class="chapter-legend reveal">
-          <span><i class="legend-dot"></i>已完成深度拆解（含原文 / 实战 / 反证边界）</span>
-          <span>点击任一编号进入单章精读 →</span>
+          <span><i class="legend-dot"></i>已收录深读札记</span>
         </div>
       </div>
     </section>
@@ -1699,7 +1733,6 @@
               <textarea id="oracleInput" class="oracle-textarea" placeholder="例如：手里存了点钱，想继续死磕创业，还是先回去打工稳住现金流？"></textarea>
             </div>
             <div>
-              <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">或直接点一个常聊命题：</div>
               <div class="oracle-chips" id="oracleChips">
                 <button type="button" class="oracle-chip" data-q="存了100万创业三年，现在想回去打工算认输吗？">创业还是打工</button>
                 <button type="button" class="oracle-chip" data-q="爆品被同行低价抄袭，要不要跟着打价格战？">被抄袭与低价卷</button>
@@ -1727,16 +1760,15 @@
             <h2 class="display-title">一百个席位，<br>下一支麦递给你。</h2>
           </div>
           <p class="section-lead">
-            在深圳慢慢聚集一百位认真做事的同行者。下方保留了四个官方平台的二维码与直达入口——桌面扫码，手机长按即可关注。
+            在深圳慢慢寻找一百位认真做事的同行者。围桌共读，带一个真问题来。
           </p>
         </div>
 
         <div class="voices-grid reveal" id="voicesGrid" aria-label="100位深圳同行者席位矩阵"></div>
         <div class="seat-detail reveal" id="seatDetail"></div>
 
-        <div style="margin-bottom:26px;display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px;">
-          <h3 style="font-family:var(--font-serif);font-size:clamp(22px,2.8vw,30px);font-weight:600;">官方四端矩阵 · 扫码或直达</h3>
-          <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;color:var(--muted);">点击二维码可放大 · 微信内可长按识别</span>
+        <div style="margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <div class="coord-label" style="margin-bottom:0;">FOLLOW · 关注与收看</div>
         </div>
 
         <div class="matrix-grid reveal" id="matrixGrid"></div>
@@ -1816,12 +1848,18 @@
     <div class="qr-modal-panel">
       <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;color:var(--gold);" id="qrModalRole">OFFICIAL CHANNEL</div>
       <div style="font-family:var(--font-serif);font-size:20px;font-weight:600;margin-top:6px;" id="qrModalName">平台名</div>
-      <img id="qrModalImg" src="assets/qr/wechat.jpg" alt="官方二维码">
-      <div style="font-size:12.5px;color:var(--muted);margin-bottom:16px;" id="qrModalTip">扫码或微信内长按识别关注</div>
-      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-        <a id="qrModalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm" style="display:none;">直达主页 ↗</a>
-        <button type="button" id="qrModalCopy" class="btn btn-sm">复制账号 ID</button>
-        <button type="button" id="closeQrLb" class="btn btn-sm">关闭</button>
+      <img id="qrModalImg" src="assets/qr/wechat.jpg" alt="官方二维码" style="border-radius:8px;padding:8px;">
+      <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--muted);margin-bottom:16px;" id="qrModalTip"></div>
+      <div style="display:flex;gap:10px;justify-content:center;align-items:center;">
+        <a id="qrModalLink" href="#" target="_blank" rel="noopener noreferrer" class="matrix-action-icon" title="前往主页" aria-label="前往主页" style="width:36px;height:36px;display:none;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+        <button type="button" id="qrModalCopy" class="matrix-action-icon" title="复制账号" aria-label="复制账号" style="width:36px;height:36px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+        <button type="button" id="closeQrLb" class="matrix-action-icon" title="关闭" aria-label="关闭" style="width:36px;height:36px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
       </div>
     </div>
   </div>
@@ -2134,7 +2172,7 @@
       const navStrip = document.getElementById("navSocialStrip");
       navStrip.innerHTML = D.platforms.map((p) => {
         if (p.url) {
-          return `<a class="social-icon-btn" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" title="${esc(p.name)} · 直达空间" aria-label="${esc(p.name)}">${ICONS[p.id]}</a>`;
+          return `<a class="social-icon-btn" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" title="${esc(p.name)}" aria-label="${esc(p.name)}">${ICONS[p.id]}</a>`;
         }
         return `<button type="button" class="social-icon-btn" data-open-qr="${esc(p.id)}" title="${esc(p.name)} · 查看二维码" aria-label="${esc(p.name)}">${ICONS[p.id]}</button>`;
       }).join("");
@@ -2170,7 +2208,7 @@
             <div>
               <div class="person-no">
                 <span>${esc(stone.no)}</span>
-                <span class="live-pill">已上线首支</span>
+                <span class="live-pill">连载中</span>
               </div>
               <h3 class="person-name">${esc(stone.name)}</h3>
               <div class="person-role">${esc(stone.role)}</div>
@@ -2211,7 +2249,7 @@
           <button type="button" class="clip-card ${isLive ? "is-live-card" : "is-upcoming"}" data-play-short="${esc(v.id)}" data-cursor="${isLive ? "PLAY" : "PREVIEW"}">
             <div class="clip-thumb">
               <img src="${esc(v.cover)}" alt="${esc(v.title)}" loading="lazy">
-              <span class="clip-badge ${isLive ? "is-live" : ""}">${isLive ? "B站已上线 · 可直播" : "待发布"}</span>
+              <span class="clip-badge ${isLive ? "is-live" : ""}">${isLive ? "PLAY" : "ARCHIVE"}</span>
               <span class="clip-dur">${esc(v.duration)}</span>
               <span class="clip-play-dot" aria-hidden="true">
                 <span class="clip-play-circle">
@@ -2339,22 +2377,27 @@
         if (btn) showSeat(Number(btn.getAttribute("data-seat")));
       });
 
+      const EXT_ICON = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+      const COPY_ICON = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+
       document.getElementById("matrixGrid").innerHTML = D.platforms.map((p) => `
         <article class="matrix-card">
-          <div class="matrix-top">
-            <div class="matrix-platform">${ICONS[p.id]}<span>${esc(p.name)}</span></div>
-            <span style="font-family:var(--font-mono);font-size:10px;color:var(--muted);">${esc(p.idLabel)}</span>
+          <div class="matrix-qr-box" data-open-qr="${esc(p.id)}" data-cursor="ZOOM" role="button" tabindex="0" aria-label="${esc(p.name)}二维码">
+            <img src="${esc(p.qr)}" alt="${esc(p.name)}" loading="lazy">
           </div>
-          <div class="matrix-qr-box" data-open-qr="${esc(p.id)}" data-cursor="ZOOM">
-            <img src="${esc(p.qr)}" alt="${esc(p.name)}官方二维码" loading="lazy">
+          <div class="matrix-body">
+            <div class="matrix-head-row">
+              <div class="matrix-platform">${ICONS[p.id]}<span>${esc(p.name)}</span></div>
+              ${p.url
+                ? `<a class="matrix-action-icon" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" title="前往 ${esc(p.name)}" aria-label="前往 ${esc(p.name)}">${EXT_ICON}</a>`
+                : `<button type="button" class="matrix-action-icon" data-copy-id="${esc(p.idValue)}" data-copy-name="${esc(p.name)}" title="复制${esc(p.idLabel)}" aria-label="复制${esc(p.idLabel)}">${COPY_ICON}</button>`
+              }
+            </div>
+            <div>
+              <div class="matrix-account">${esc(p.account)}</div>
+              <div class="matrix-id">${p.id === "wechat" ? esc(p.role) : `${esc(p.idLabel)} ${esc(p.idValue)}`}</div>
+            </div>
           </div>
-          <div class="matrix-role">${esc(p.role)}</div>
-          <div class="matrix-account">${esc(p.account)}</div>
-          <p class="matrix-desc">${esc(p.desc)}</p>
-          ${p.url
-            ? `<a class="btn btn-gold btn-sm" style="width:100%;" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.badge)}</a>`
-            : `<button type="button" class="btn btn-sm" style="width:100%;" data-copy-id="${esc(p.idValue)}" data-copy-name="${esc(p.name)}">${esc(p.badge)}</button>`
-          }
         </article>
       `).join("");
 
@@ -2478,14 +2521,13 @@
               </div>
               ${p.longVideo.bvid
                 ? `<button type="button" class="btn btn-gold btn-sm" style="margin-top:16px;" data-play-bvid="${esc(p.longVideo.bvid)}" data-title="${esc(p.longVideo.title)}" data-desc="${esc(p.longVideo.desc)}">播放完整长片 ▶</button>`
-                : `<div style="margin-top:14px;font-family:var(--font-mono);font-size:11px;color:var(--muted);">成片压轴排期待发，上线后将在此一键内嵌播放。</div>`
+                : `<div style="margin-top:14px;font-family:var(--font-mono);font-size:11px;color:var(--muted);">即将呈现</div>`
               }
             </div>
           </div>
 
           <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
-            <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;color:var(--gold);">PART 02 · 专题短视频切片（8 支）</div>
-            <span style="font-size:12px;color:var(--muted);">已上线 1 支可直接播放 · 其余 7 支陆续更新</span>
+            <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;color:var(--gold);">PART 02 · 专题切片（8 支）</div>
           </div>
 
           <div class="filter-bar">
@@ -2574,8 +2616,7 @@
               ${opts.cover ? `<img src="${esc(opts.cover)}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.35;filter:blur(2px);">` : ""}
               <div style="position:relative;z-index:2;text-align:center;padding:24px;">
                 <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.2em;color:var(--gold);margin-bottom:10px;">COMING SOON</div>
-                <div style="font-family:var(--font-serif);font-size:22px;color:var(--ink);margin-bottom:8px;">此支视频排期待发布</div>
-                <div style="font-size:13px;color:var(--ink-soft);">上线后将在此一键内嵌 B 站高清播放器</div>
+                <div style="font-family:var(--font-serif);font-size:22px;color:var(--ink);">即将呈现</div>
               </div>
             </div>
           `;
@@ -2604,7 +2645,7 @@
         document.getElementById("qrModalRole").textContent = p.role;
         document.getElementById("qrModalName").textContent = p.name + " · " + p.account;
         document.getElementById("qrModalImg").src = p.qr;
-        document.getElementById("qrModalTip").textContent = `${p.idLabel}：${p.idValue}（手机微信/对应 App 扫码或长按识别）`;
+        document.getElementById("qrModalTip").textContent = `${p.idLabel} · ${p.idValue}`;
         const lnk = document.getElementById("qrModalLink");
         if (p.url) {
           lnk.href = p.url;
