@@ -1886,6 +1886,7 @@
         <a href="#people">人物专访</a>
         <a href="#chapters">81章解构</a>
         <a href="https://space.bilibili.com/3706926418364418" target="_blank" rel="noopener noreferrer">B 站空间 ↗</a>
+        <a href="https://docs.qq.com/form/page/DZnFNdm1Wd3NTWGlx" target="_blank" rel="noopener noreferrer">留笺与共读 ↗</a>
         <a href="https://github.com/strongqiang100/laozi-open-mic" target="_blank" rel="noopener noreferrer">档案源码 ↗</a>
       </div>
       <div>深圳《道德经》读书会</div>
@@ -2333,7 +2334,7 @@
             <p style="font-size:13.5px;color:var(--ink-soft);line-height:1.75;">${esc(nextG.bio)}</p>
           </div>
           <div style="margin-top:24px;">
-            <a href="#voices" class="btn btn-sm" data-cursor="JOIN">关注四端 · 预约开麦</a>
+            <a href="${esc(D.brand.formUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm" data-cursor="JOIN">自荐 / 留言 ↗</a>
           </div>
         </article>
       `;
@@ -2396,9 +2397,10 @@
           ${rec ? `
             <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--hairline);">
               <div style="font-size:12.5px;color:var(--muted);">推荐同看：<span style="color:var(--ink);">${esc(rec.code)} · ${esc(rec.title)}</span></div>
-              <div style="display:flex;gap:8px;">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button type="button" class="btn btn-sm btn-gold" data-play-short="${esc(rec.id)}">${rec.bvid ? "直接观看 ▶" : "查看详情"}</button>
                 <button type="button" class="btn btn-sm" id="copyOracleBtn">复制这一问</button>
+                <a class="btn btn-sm" href="${esc(D.brand.formUrl)}" target="_blank" rel="noopener noreferrer">留笺 ↗</a>
               </div>
             </div>
           ` : ""}
@@ -2466,7 +2468,7 @@
               <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;color:var(--muted);margin-bottom:4px;">SEAT ${String(n).padStart(3, "0")} · 虚席以待</div>
               <div style="font-family:var(--font-serif);font-size:18px;color:var(--ink-soft);">这一支麦，留给正在深圳认真做事的你。</div>
             </div>
-            <button type="button" class="btn btn-sm" data-open-qr="xhs">关注小红书报名共读</button>
+            <a class="btn btn-gold btn-sm" href="${esc(D.brand.formUrl)}" target="_blank" rel="noopener noreferrer">申请此席 · 留笺 ↗</a>
           `;
         }
       }
