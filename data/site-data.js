@@ -249,7 +249,7 @@ window.LAOZI_DATA = {
       stats: {
         totalClips: "6 支专题短片",
         liveCount: 7,
-        longDuration: "压轴完整版长谈"
+        longDuration: "43:04 压轴完整版"
       },
       /* 先短后长：全部 6 支专题短片均为 B 站真实公开可播 */
       shortVideos: [
@@ -325,7 +325,7 @@ window.LAOZI_DATA = {
         id: "ep01-long",
         code: "压轴 · 完整版",
         title: "与 Stone 哥聊透商业起伏、亲密关系与「合道」",
-        duration: "完整版",
+        duration: "43:04",
         cover: "assets/ep01/ep01-long-43m.jpg",
         bvid: "BV1o1UyzFEd8",
         statusLabel: "压轴上线",
