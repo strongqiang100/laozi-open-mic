@@ -574,15 +574,15 @@
       transform: translateY(0);
     }
 
-    /* 首屏电影节拍错峰入场 */
+    /* 首屏稳态轻柔渐显（0ms 立即可见，绝不向上窜动） */
     @keyframes heroFadeUp {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0.85; }
+      to { opacity: 1; }
     }
 
     .hero-anim {
-      opacity: 0;
-      animation: heroFadeUp 0.9s var(--ease) forwards;
+      opacity: 1;
+      animation: heroFadeUp 0.5s var(--ease) both;
       animation-delay: var(--hd, 0ms);
     }
 
@@ -790,6 +790,7 @@
     .hero-logo {
       width: clamp(230px, 38vw, 440px);
       height: auto;
+      aspect-ratio: 640 / 196;
       margin: 0 auto 26px;
       filter: drop-shadow(0 18px 42px rgba(0, 0, 0, 0.72));
     }
@@ -1913,7 +1914,8 @@
       .nav-links { display: none; }
       .menu-btn { display: inline-flex; }
       .mobile-subnav { display: block; }
-      .hero { min-height: 78svh; padding-top: calc(var(--nav-h) + 66px); padding-bottom: 28px; }
+      .hero { min-height: 92svh; justify-content: space-between; padding-top: calc(var(--nav-h) + 64px); padding-bottom: 24px; }
+      .hero-parallax { margin-top: auto; margin-bottom: auto; }
       .scroll-cue-desktop { display: none; }
       .scroll-cue-mobile { display: inline; }
     }
@@ -2584,26 +2586,34 @@
 
       function updateScrollUI() {
         const y = window.scrollY || 0;
+        const isDesktop = window.innerWidth > 920;
         if (scrollCueBtn) scrollCueBtn.classList.toggle("is-hidden", y > 140);
         if (backTopBtn) backTopBtn.classList.toggle("is-show", y > 900);
-        if (heroParallax && !reducedMotion && y < 900) {
-          const prog = Math.min(1, y / 680);
-          heroParallax.style.transform = `translate3d(0, ${(y * 0.12).toFixed(1)}px, 0)`;
-          heroParallax.style.opacity = String(Math.max(0.18, 1 - prog * 0.72));
+        if (heroParallax) {
+          if (isDesktop && !reducedMotion && y < 900) {
+            const prog = Math.min(1, y / 680);
+            heroParallax.style.transform = `translate3d(0, ${(y * 0.12).toFixed(1)}px, 0)`;
+            heroParallax.style.opacity = String(Math.max(0.18, 1 - prog * 0.72));
+          } else {
+            heroParallax.style.transform = "";
+            heroParallax.style.opacity = "1";
+          }
         }
 
         let current = "";
-        const anchorY = y + window.innerHeight * 0.32;
-        for (const id of spyIds) {
-          const sec = document.getElementById(id);
-          if (sec && sec.offsetTop <= anchorY) current = id;
+        if (y > 240) {
+          const anchorY = y + window.innerHeight * 0.32;
+          for (const id of spyIds) {
+            const sec = document.getElementById(id);
+            if (sec && sec.offsetTop <= anchorY) current = id;
+          }
         }
         if (current !== lastActiveSpy) {
           lastActiveSpy = current;
           spyLinks.forEach((lnk) => {
-            const on = lnk.getAttribute("data-spy") === current;
+            const on = !!current && lnk.getAttribute("data-spy") === current;
             lnk.classList.toggle("is-active", on);
-            if (on && mobileSubnav && mobileSubnav.contains(lnk) && mobileSubnav.offsetParent !== null) {
+            if (on && y > 240 && mobileSubnav && mobileSubnav.contains(lnk) && mobileSubnav.offsetParent !== null) {
               const targetLeft = lnk.offsetLeft - mobileSubnav.clientWidth / 2 + lnk.clientWidth / 2;
               mobileSubnav.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
             }
@@ -3001,6 +3011,7 @@
             <button type="button" class="long-video-cover" style="display:block;width:100%;border:0;padding:0;text-align:left;cursor:pointer;" data-play-bvid="${esc(p.longVideo.bvid)}" data-title="${esc(p.longVideo.title)}" data-desc="${esc(p.longVideo.desc)}" data-cursor="PLAY">
               <img src="${esc(p.longVideo.cover)}" alt="${esc(p.longVideo.title)}">
               <span class="clip-badge ${p.longVideo.bvid ? "is-live" : ""}">${esc(p.longVideo.bvid ? "PLAY · 压轴" : p.longVideo.statusLabel)}</span>
+              <span class="clip-dur">${esc(p.longVideo.duration)}</span>
               <span class="clip-play-dot" style="opacity:1;background:rgba(7,9,12,0.22);" aria-hidden="true">
                 <span class="clip-play-circle" style="width:54px;height:54px;">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-left:3px;"><path d="M8 5v14l11-7z"/></svg>
