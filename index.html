@@ -544,16 +544,189 @@
       font-size: 12.5px;
     }
 
-    /* ---------------- 滚动显现动效 ---------------- */
+    /* ---------------- 滚动显现与错峰微动效 ---------------- */
     .reveal {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+      transform: translateY(22px);
+      transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+      will-change: opacity, transform;
     }
 
     .reveal.is-in {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.72s var(--ease), transform 0.72s var(--ease), border-color 0.35s var(--ease), background-color 0.35s var(--ease);
+      transition-delay: var(--d, 0ms);
+    }
+
+    .reveal.is-in .stagger-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 首屏电影节拍错峰入场 */
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-anim {
+      opacity: 0;
+      animation: heroFadeUp 0.9s var(--ease) forwards;
+      animation-delay: var(--hd, 0ms);
+    }
+
+    /* 桌面端极淡暖金微光边线跟随 */
+    .glow-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glow-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(223, 192, 125, 0.11), transparent 72%);
+      opacity: 0;
+      transition: opacity 0.4s var(--ease);
+      z-index: 1;
+    }
+
+    @media (hover: hover) and (min-width: 900px) {
+      .glow-card:hover::after { opacity: 1; }
+    }
+
+    /* 右侧极简五幕卷轴进度轨（桌面 ≥1080px） */
+    .chapter-rail {
+      position: fixed;
+      right: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 110;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 18px;
+      padding: 12px 0;
+    }
+
+    .chapter-rail::before {
+      content: "";
+      position: absolute;
+      right: 4px;
+      top: 16px;
+      bottom: 16px;
+      width: 1px;
+      background: rgba(237, 233, 224, 0.12);
+    }
+
+    .rail-dot {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      transition: color 0.3s var(--ease);
+      padding: 2px 0;
+    }
+
+    .rail-dot .lbl {
+      opacity: 0.42;
+      transform: translateX(4px);
+      transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+    }
+
+    .rail-dot .pip {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid rgba(237, 233, 224, 0.32);
+      background: var(--bg);
+      position: relative;
+      z-index: 1;
+      transition: all 0.3s var(--ease);
+    }
+
+    .rail-dot:hover .lbl,
+    .rail-dot.is-active .lbl {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .rail-dot.is-active {
+      color: var(--gold);
+    }
+
+    .rail-dot.is-active .pip {
+      background: var(--gold);
+      border-color: var(--gold);
+      box-shadow: 0 0 12px rgba(223, 192, 125, 0.55);
+      transform: scale(1.18);
+    }
+
+    @media (max-width: 1120px) {
+      .chapter-rail { display: none; }
+    }
+
+    /* 右下角轻柔回顶按钮 */
+    .back-top-btn {
+      position: fixed;
+      right: 20px;
+      bottom: 24px;
+      z-index: 110;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(223, 192, 125, 0.36);
+      background: rgba(10, 14, 20, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.35s var(--ease), transform 0.35s var(--ease), border-color 0.25s var(--ease), background-color 0.25s var(--ease);
+    }
+
+    .back-top-btn.is-show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .back-top-btn:hover {
+      border-color: var(--gold);
+      background: rgba(223, 192, 125, 0.14);
+    }
+
+    /* 手机吸顶横向条右侧轻淡渐隐提示 + 高亮当前板块 */
+    .mobile-subnav::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 34px;
+      background: linear-gradient(90deg, transparent, rgba(7, 10, 14, 0.94));
+      pointer-events: none;
+    }
+
+    .mobile-subnav a.is-active {
+      border-color: var(--gold);
+      color: #FFF;
+      background: rgba(223, 192, 125, 0.18);
     }
 
     /* ---------------- 主线大厅 ---------------- */
@@ -562,16 +735,23 @@
       z-index: 2;
     }
 
-    /* 首屏深空序幕 */
+    /* 首屏深空序幕（底部留出下一幕“露出感”，让访客一眼知道下面还有内容） */
     .hero {
-      min-height: 100svh;
+      min-height: 84svh;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: calc(var(--nav-h) + 32px) 20px 64px;
+      padding: calc(var(--nav-h) + 28px) 20px 38px;
       position: relative;
+    }
+
+    .hero-parallax {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      will-change: transform, opacity;
     }
 
     .hero-emblem {
@@ -635,35 +815,57 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 14px;
-      margin-bottom: 52px;
+      margin-bottom: 36px;
     }
 
+    /* 克制高级的中文轻柔下滑引导（点击直达下一屏） */
     .hero-scroll-cue {
-      position: absolute;
-      bottom: 26px;
-      left: 50%;
-      transform: translateX(-50%);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      color: rgba(237, 233, 224, 0.72);
+      font-size: 12.5px;
+      letter-spacing: 0.14em;
+      transition: color 0.3s var(--ease), opacity 0.5s var(--ease), transform 0.5s var(--ease);
+    }
+
+    .hero-scroll-cue:hover {
+      color: var(--gold);
+    }
+
+    .hero-scroll-cue.is-hidden {
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+    }
+
+    .scroll-cue-mobile { display: none; }
+
+    .scroll-chevrons {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.24em;
-      color: var(--muted);
+      line-height: 0;
+      color: var(--gold);
     }
 
-    .hero-scroll-line {
-      width: 1px;
-      height: 44px;
-      background: linear-gradient(180deg, var(--gold) 0%, transparent 100%);
-      animation: scrollPulse 2.2s var(--ease) infinite;
+    .scroll-chevrons svg {
+      animation: softGlide 2.6s var(--ease) infinite;
     }
 
-    @keyframes scrollPulse {
-      0% { opacity: 0.2; transform: scaleY(0.4); transform-origin: top; }
-      50% { opacity: 1; transform: scaleY(1); transform-origin: top; }
-      100% { opacity: 0.1; transform: scaleY(0.4); transform-origin: bottom; }
+    .scroll-chevrons svg:last-child {
+      margin-top: -8px;
+      opacity: 0.48;
+      animation-delay: 0.32s;
+    }
+
+    @keyframes softGlide {
+      0%, 100% { transform: translateY(0); opacity: 0.35; }
+      50% { transform: translateY(4px); opacity: 0.95; }
     }
 
     /* 主线章节通栏 */
@@ -1703,7 +1905,9 @@
       .nav-links { display: none; }
       .menu-btn { display: inline-flex; }
       .mobile-subnav { display: block; }
-      .hero { padding-top: calc(var(--nav-h) + 74px); }
+      .hero { min-height: 78svh; padding-top: calc(var(--nav-h) + 66px); padding-bottom: 28px; }
+      .scroll-cue-desktop { display: none; }
+      .scroll-cue-mobile { display: inline; }
     }
 
     @media (max-width: 720px) {
@@ -1773,16 +1977,30 @@
   </header>
 
   <!-- 手机/窄屏端吸顶横向 5 板块快捷导航条 -->
-  <nav class="mobile-subnav" aria-label="快速板块导航">
+  <nav class="mobile-subnav" id="mobileSubnav" aria-label="快速板块导航">
     <div class="mobile-subnav-inner">
-      <a href="#theaters"><span class="num">01</span>命题剧场</a>
-      <a href="#people"><span class="num">02</span>人物专访</a>
-      <a href="#chapters"><span class="num">03</span>81章解构</a>
-      <a href="#oracle"><span class="num">04</span>问·此刻</a>
-      <a href="#voices"><span class="num">05</span>同行者</a>
+      <a href="#theaters" data-spy="theaters"><span class="num">01</span>命题剧场</a>
+      <a href="#people" data-spy="people"><span class="num">02</span>人物专访</a>
+      <a href="#chapters" data-spy="chapters"><span class="num">03</span>81章解构</a>
+      <a href="#oracle" data-spy="oracle"><span class="num">04</span>问·此刻</a>
+      <a href="#voices" data-spy="voices"><span class="num">05</span>同行者</a>
       <a class="is-cta" href="https://docs.qq.com/form/page/DZnFNdm1Wd3NTWGlx" target="_blank" rel="noopener noreferrer">留言·报名 ↗</a>
     </div>
   </nav>
+
+  <!-- 桌面端右侧极简五幕卷轴进度轨 -->
+  <aside class="chapter-rail" id="chapterRail" aria-label="页面章节进度">
+    <a class="rail-dot" href="#theaters" data-spy="theaters"><span class="lbl">01 境</span><span class="pip"></span></a>
+    <a class="rail-dot" href="#people" data-spy="people"><span class="lbl">02 人</span><span class="pip"></span></a>
+    <a class="rail-dot" href="#chapters" data-spy="chapters"><span class="lbl">03 经</span><span class="pip"></span></a>
+    <a class="rail-dot" href="#oracle" data-spy="oracle"><span class="lbl">04 问</span><span class="pip"></span></a>
+    <a class="rail-dot" href="#voices" data-spy="voices"><span class="lbl">05 席</span><span class="pip"></span></a>
+  </aside>
+
+  <!-- 轻柔回顶按钮 -->
+  <button type="button" class="back-top-btn" id="backTopBtn" aria-label="回到顶部" title="回到顶部">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
 
   <!-- 手机端全屏导航抽屉 -->
   <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
@@ -1803,25 +2021,31 @@
   <main id="mainHall">
     <!-- 序幕：深空开麦 -->
     <section class="hero" id="hero">
-      <div class="hero-emblem">
-        <img src="assets/avatar.jpg" alt="潮老子徽标">
-        <span>SHENZHEN · 深圳《道德经》读书会</span>
+      <div class="hero-parallax" id="heroParallax">
+        <div class="hero-emblem hero-anim" style="--hd:40ms;">
+          <img src="assets/avatar.jpg" alt="潮老子徽标">
+          <span>SHENZHEN · 深圳《道德经》读书会</span>
+        </div>
+
+        <img class="hero-logo hero-anim" style="--hd:150ms;" src="assets/logo-gold.png" alt="老子开麦">
+
+        <h1 class="hero-headline hero-anim" style="--hd:260ms;">在最快的深圳，慢读最老的《道德经》</h1>
+        <p class="hero-sub hero-anim" style="--hd:350ms;">不造神<em>·</em>不演戏<em>·</em>只聊真实两难</p>
+
+        <div class="hero-cta hero-anim" style="--hd:440ms;">
+          <button type="button" class="btn btn-gold" id="heroEnterTheater" data-cursor="ENTER">潜入雨夜剧场 →</button>
+          <button type="button" class="btn" id="heroEnterStone" data-cursor="WATCH">看首期专访 · Stone 哥</button>
+        </div>
       </div>
 
-      <img class="hero-logo" src="assets/logo-gold.png" alt="老子开麦">
-
-      <h1 class="hero-headline">在最快的深圳，慢读最老的《道德经》</h1>
-      <p class="hero-sub">不造神<em>·</em>不演戏<em>·</em>只聊真实两难</p>
-
-      <div class="hero-cta">
-        <button type="button" class="btn btn-gold" id="heroEnterTheater" data-cursor="ENTER">潜入雨夜剧场 →</button>
-        <button type="button" class="btn" id="heroEnterStone" data-cursor="WATCH">看首期专访 · Stone 哥</button>
-      </div>
-
-      <div class="hero-scroll-cue" aria-hidden="true">
-        <span>SCROLL</span>
-        <span class="hero-scroll-line"></span>
-      </div>
+      <button type="button" class="hero-scroll-cue hero-anim" style="--hd:620ms;" id="scrollCueBtn" aria-label="向下浏览更多内容">
+        <span class="scroll-cue-desktop">向下滑动 · 浏览五大板块</span>
+        <span class="scroll-cue-mobile">向上轻划 · 浏览更多内容</span>
+        <span class="scroll-chevrons" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </span>
+      </button>
     </section>
 
     <!-- 01 境 · 人生命题雨夜剧场 -->
@@ -1856,6 +2080,9 @@
 
         <div class="people-showcase reveal" id="peopleShowcase"></div>
         <div class="quick-clips-bar reveal" id="quickClipsBar"></div>
+        <div style="margin-top:20px;display:flex;justify-content:flex-end;" class="reveal">
+          <button type="button" class="btn btn-sm" data-open-person="stone" data-cursor="ALL">查看全部 6 支短片与压轴完整版 →</button>
+        </div>
       </div>
     </section>
 
@@ -1900,11 +2127,11 @@
             </div>
             <div>
               <div class="oracle-chips" id="oracleChips">
-                <button type="button" class="oracle-chip" data-q="存了100万创业三年，现在想回去打工算认输吗？">创业还是打工</button>
                 <button type="button" class="oracle-chip" data-q="爆品被同行低价抄袭，要不要跟着打价格战？">被抄袭与低价卷</button>
+                <button type="button" class="oracle-chip" data-q="死磕完美主义反而越做越小，该怎么取舍？">完美主义与停损</button>
                 <button type="button" class="oracle-chip" data-q="亲密关系里先做理性评估，是不是算计？">感情与真诚</button>
                 <button type="button" class="oracle-chip" data-q="连续失眠到凌晨三点，处于低谷怎么稳住自己？">低谷与失眠</button>
-                <button type="button" class="oracle-chip" data-q="死磕完美主义反而越做越小，该怎么取舍？">完美主义与停损</button>
+                <button type="button" class="oracle-chip" data-q="每天都背着昨天的包袱，怎么才能归无重启？">归无与松弛</button>
               </div>
             </div>
             <div>
@@ -2312,7 +2539,7 @@
         tick();
       })();
 
-      /* ---------------- 3. 滚动显现观察器 ---------------- */
+      /* ---------------- 3. 滚动显现 + 首屏视差 + ScrollSpy + 暖金微光 ---------------- */
       const io = new IntersectionObserver((entries) => {
         entries.forEach((en) => {
           if (en.isIntersecting) {
@@ -2320,8 +2547,71 @@
             io.unobserve(en.target);
           }
         });
-      }, { threshold: 0.12 });
+      }, { threshold: 0.1 });
       document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+      const scrollCueBtn = document.getElementById("scrollCueBtn");
+      const heroParallax = document.getElementById("heroParallax");
+      const backTopBtn = document.getElementById("backTopBtn");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (scrollCueBtn) {
+        scrollCueBtn.addEventListener("click", () => {
+          document.getElementById("theaters").scrollIntoView({ behavior: "smooth" });
+        });
+      }
+      if (backTopBtn) {
+        backTopBtn.addEventListener("click", () => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+
+      const spyIds = ["theaters", "people", "chapters", "oracle", "voices"];
+      const spyLinks = Array.from(document.querySelectorAll("[data-spy]"));
+      const mobileSubnav = document.getElementById("mobileSubnav");
+      let lastActiveSpy = "";
+
+      function updateScrollUI() {
+        const y = window.scrollY || 0;
+        if (scrollCueBtn) scrollCueBtn.classList.toggle("is-hidden", y > 140);
+        if (backTopBtn) backTopBtn.classList.toggle("is-show", y > 900);
+        if (heroParallax && !reducedMotion && y < 900) {
+          const prog = Math.min(1, y / 680);
+          heroParallax.style.transform = `translate3d(0, ${(y * 0.12).toFixed(1)}px, 0)`;
+          heroParallax.style.opacity = String(Math.max(0.18, 1 - prog * 0.72));
+        }
+
+        let current = "";
+        const anchorY = y + window.innerHeight * 0.32;
+        for (const id of spyIds) {
+          const sec = document.getElementById(id);
+          if (sec && sec.offsetTop <= anchorY) current = id;
+        }
+        if (current !== lastActiveSpy) {
+          lastActiveSpy = current;
+          spyLinks.forEach((lnk) => {
+            const on = lnk.getAttribute("data-spy") === current;
+            lnk.classList.toggle("is-active", on);
+            if (on && mobileSubnav && mobileSubnav.contains(lnk) && mobileSubnav.offsetParent !== null) {
+              const targetLeft = lnk.offsetLeft - mobileSubnav.clientWidth / 2 + lnk.clientWidth / 2;
+              mobileSubnav.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+            }
+          });
+        }
+      }
+      window.addEventListener("scroll", updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      // 桌面端暖金微光边线跟随
+      if (window.matchMedia("(hover: hover)").matches && !reducedMotion) {
+        document.addEventListener("mousemove", (e) => {
+          const card = e.target.closest(".glow-card");
+          if (!card) return;
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${(e.clientX - rect.left).toFixed(1)}px`);
+          card.style.setProperty("--my", `${(e.clientY - rect.top).toFixed(1)}px`);
+        }, { passive: true });
+      }
 
       /* ---------------- 4. 手机抽屉菜单 ---------------- */
       const drawer = document.getElementById("mobileDrawer");
@@ -2357,8 +2647,8 @@
 
       /* ---------------- 6. 渲染 01 境 · 雨夜命题剧场 ---------------- */
       const theaterGrid = document.getElementById("theaterGrid");
-      theaterGrid.innerHTML = D.theaters.map((th) => `
-        <button type="button" class="theater-cell" data-open-theater="${esc(th.id)}" data-cursor="ENTER">
+      theaterGrid.innerHTML = D.theaters.map((th, i) => `
+        <button type="button" class="theater-cell glow-card stagger-item" style="--d:${i * 55}ms;" data-open-theater="${esc(th.id)}" data-cursor="ENTER">
           <div>
             <div class="theater-idx">
               <span>SCENE ${esc(th.index)}</span>
@@ -2378,7 +2668,7 @@
       const stone = D.people[0];
       const nextG = D.people[1];
       document.getElementById("peopleShowcase").innerHTML = `
-        <article class="person-feature">
+        <article class="person-feature glow-card">
           <div class="person-photo-wrap">
             <img src="${esc(stone.portrait)}" alt="${esc(stone.name)}专访肖像">
           </div>
@@ -2386,19 +2676,19 @@
             <div>
               <div class="person-no">
                 <span>${esc(stone.no)}</span>
-                <span class="live-pill">连载中</span>
+                <span class="live-pill">已全集更新</span>
               </div>
               <h3 class="person-name">${esc(stone.name)}</h3>
               <div class="person-role">${esc(stone.role)}</div>
               <blockquote class="person-quote">${esc(stone.quote)}</blockquote>
               <div class="person-stats">
-                <span>· ${esc(stone.stats.longDuration)}</span>
                 <span>· ${esc(stone.stats.totalClips)}</span>
+                <span>· ${esc(stone.stats.longDuration)}</span>
               </div>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:12px;">
               <button type="button" class="btn btn-gold btn-sm" data-open-person="${esc(stone.id)}" data-cursor="OPEN">进入专访全集 →</button>
-              <button type="button" class="btn btn-sm" data-play-short="ep01-01" data-cursor="PLAY">播放首支短片 ▶</button>
+              <button type="button" class="btn btn-sm" data-play-short="${esc(stone.shortVideos[0].id)}" data-cursor="PLAY">播放首支短片 ▶</button>
             </div>
           </div>
         </article>
@@ -2421,10 +2711,11 @@
       const previewClips = stone.shortVideos.slice(0, 4);
       document.getElementById("quickClipsBar").innerHTML = previewClips.map(renderClipCard).join("");
 
-      function renderClipCard(v) {
+      function renderClipCard(v, idx) {
         const isLive = !!(v.bvid && v.bvid.trim());
+        const delayStyle = typeof idx === "number" ? ` style="--d:${idx * 55}ms;"` : "";
         return `
-          <button type="button" class="clip-card ${isLive ? "is-live-card" : "is-upcoming"}" data-play-short="${esc(v.id)}" data-cursor="${isLive ? "PLAY" : "PREVIEW"}">
+          <button type="button" class="clip-card glow-card stagger-item ${isLive ? "is-live-card" : "is-upcoming"}"${delayStyle} data-play-short="${esc(v.id)}" data-cursor="${isLive ? "PLAY" : "PREVIEW"}">
             <div class="clip-thumb">
               <img src="${esc(v.cover)}" alt="${esc(v.title)}" loading="lazy">
               <span class="clip-badge ${isLive ? "is-live" : ""}">${isLive ? "PLAY" : "ARCHIVE"}</span>
@@ -2640,7 +2931,7 @@
           ${relatedCards ? `
             <div style="margin-top:48px;">
               <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;color:var(--gold);margin-bottom:16px;">相关真实对谈切片</div>
-              <div class="clips-full-grid">${relatedCards}</div>
+              <div class="clips-full-grid">${relatedCards.replaceAll("stagger-item ", "")}</div>
             </div>
           ` : ""}
 
@@ -2664,7 +2955,8 @@
       function openPerson(personId, filterCat) {
         const p = D.people.find((x) => x.id === personId) || D.people[0];
         const activeCat = filterCat || "全部";
-        const cats = ["全部", "创业商战", "低谷自愈", "感情人性", "商业合道"];
+        const catSet = Array.from(new Set(p.shortVideos.map((v) => v.category)));
+        const cats = ["全部", ...catSet];
         const filtered = activeCat === "全部"
           ? p.shortVideos
           : p.shortVideos.filter((v) => v.category === activeCat);
@@ -2682,38 +2974,43 @@
             <img src="${esc(p.portrait)}" alt="${esc(p.name)}">
           </div>
 
-          <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;color:var(--gold);margin-bottom:14px;">PART 01 · 完整长视频档案（1 支）</div>
-          <div class="long-video-box">
-            <div class="long-video-cover">
-              <img src="${esc(p.longVideo.cover)}" alt="${esc(p.longVideo.title)}">
-              <span class="clip-badge ${p.longVideo.bvid ? "is-live" : ""}">${esc(p.longVideo.bvid ? "B站已上线" : p.longVideo.statusLabel)}</span>
-              <span class="clip-dur">${esc(p.longVideo.duration)}</span>
-            </div>
-            <div>
-              <div style="font-family:var(--font-mono);font-size:11px;color:var(--gold);margin-bottom:6px;">${esc(p.longVideo.code)}</div>
-              <h3 style="font-family:var(--font-serif);font-size:20px;line-height:1.4;margin-bottom:10px;">${esc(p.longVideo.title)}</h3>
-              <p style="font-size:13px;color:var(--muted);line-height:1.7;">${esc(p.longVideo.desc)}</p>
-              <div class="chapter-timeline">
-                ${p.longVideo.chapters.map((c) => `
-                  <div class="timeline-row"><span class="t">${esc(c.time)}</span><span>${esc(c.title)}</span></div>
-                `).join("")}
-              </div>
-              ${p.longVideo.bvid
-                ? `<button type="button" class="btn btn-gold btn-sm" style="margin-top:16px;" data-play-bvid="${esc(p.longVideo.bvid)}" data-title="${esc(p.longVideo.title)}" data-desc="${esc(p.longVideo.desc)}">播放完整长片 ▶</button>`
-                : `<div style="margin-top:14px;font-family:var(--font-mono);font-size:11px;color:var(--muted);">即将呈现</div>`
-              }
-            </div>
-          </div>
-
           <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
-            <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;color:var(--gold);">PART 02 · 专题切片（8 支）</div>
+            <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;color:var(--gold);">PART 01 · 专题短片（${p.shortVideos.length} 支 · 由浅入深）</div>
+            <span style="font-size:12px;color:var(--muted);">点击任意封面即可播放</span>
           </div>
 
           <div class="filter-bar">
             ${cats.map((c) => `<button type="button" class="filter-tab ${c === activeCat ? "is-active" : ""}" data-person-filter="${esc(c)}">${esc(c)}</button>`).join("")}
           </div>
 
-          <div class="clips-full-grid">${filtered.map(renderClipCard).join("")}</div>
+          <div class="clips-full-grid" style="margin-bottom:56px;">${filtered.map((v) => renderClipCard(v).replace("stagger-item ", "")).join("")}</div>
+
+          <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;color:var(--gold);margin-bottom:14px;">PART 02 · 压轴完整长访谈</div>
+          <div class="long-video-box glow-card">
+            <button type="button" class="long-video-cover" style="display:block;width:100%;border:0;padding:0;text-align:left;cursor:pointer;" data-play-bvid="${esc(p.longVideo.bvid)}" data-title="${esc(p.longVideo.title)}" data-desc="${esc(p.longVideo.desc)}" data-cursor="PLAY">
+              <img src="${esc(p.longVideo.cover)}" alt="${esc(p.longVideo.title)}">
+              <span class="clip-badge ${p.longVideo.bvid ? "is-live" : ""}">${esc(p.longVideo.bvid ? "PLAY · 压轴" : p.longVideo.statusLabel)}</span>
+              <span class="clip-play-dot" style="opacity:1;background:rgba(7,9,12,0.22);" aria-hidden="true">
+                <span class="clip-play-circle" style="width:54px;height:54px;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-left:3px;"><path d="M8 5v14l11-7z"/></svg>
+                </span>
+              </span>
+            </button>
+            <div>
+              <div style="font-family:var(--font-mono);font-size:11px;color:var(--gold);margin-bottom:6px;">${esc(p.longVideo.code)}</div>
+              <h3 style="font-family:var(--font-serif);font-size:21px;line-height:1.4;margin-bottom:10px;">${esc(p.longVideo.title)}</h3>
+              <p style="font-size:13.5px;color:var(--muted);line-height:1.72;">${esc(p.longVideo.desc)}</p>
+              <div class="chapter-timeline">
+                ${p.longVideo.chapters.map((c) => `
+                  <div class="timeline-row"><span class="t">${esc(c.time)}</span><span>${esc(c.title)}</span></div>
+                `).join("")}
+              </div>
+              ${p.longVideo.bvid
+                ? `<button type="button" class="btn btn-gold btn-sm" style="margin-top:18px;" data-play-bvid="${esc(p.longVideo.bvid)}" data-title="${esc(p.longVideo.title)}" data-desc="${esc(p.longVideo.desc)}">播放压轴完整版 ▶</button>`
+                : `<div style="margin-top:14px;font-family:var(--font-mono);font-size:11px;color:var(--muted);">即将呈现</div>`
+              }
+            </div>
+          </div>
 
           <div style="margin-top:48px;text-align:center;">
             <button type="button" class="btn" data-close-scene="personScene">← 返回主线大厅</button>
