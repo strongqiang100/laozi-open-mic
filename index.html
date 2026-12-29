@@ -32,6 +32,18 @@
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
       --max-w: 1240px;
       --nav-h: 76px;
+      /* 宣纸书房双场域配色（03 经 & 单章精读） */
+      --paper: #F3EFE6;
+      --paper-elev: #FAF7F0;
+      --paper-ink: #161B22;
+      --paper-soft: #3D4550;
+      --paper-muted: #5C646E;
+      --paper-jade: #1A5B62;
+      --paper-jade-bg: rgba(26, 91, 98, 0.08);
+      --paper-vermilion: #B83B2E;
+      --paper-vermilion-bg: rgba(184, 59, 46, 0.07);
+      --paper-line: rgba(22, 27, 34, 0.14);
+      --paper-line-strong: rgba(22, 27, 34, 0.24);
     }
 
     *, *::before, *::after {
@@ -46,7 +58,7 @@
       color: var(--ink);
       -webkit-text-size-adjust: 100%;
       max-width: 100%;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     body {
@@ -56,7 +68,7 @@
       line-height: 1.72;
       font-size: 15px;
       max-width: 100%;
-      overflow-x: hidden;
+      overflow-x: clip;
       min-height: 100vh;
     }
 
@@ -219,6 +231,21 @@
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid rgba(223, 192, 125, 0.24);
       box-shadow: 0 8px 28px rgba(0, 0, 0, 0.36);
+    }
+
+    /* 顶栏底部 2px 香槟金阅读进度细线 */
+    .reading-progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(223, 192, 125, 0.55) 0%, var(--gold) 65%, #F4DCA4 100%);
+      transform: scaleX(0);
+      transform-origin: left center;
+      pointer-events: none;
+      transition: transform 0.08s linear;
+      z-index: 2;
     }
 
     .nav-inner {
@@ -678,6 +705,32 @@
       transform: scale(1.18);
     }
 
+    /* 宣纸场域下右侧卷轴进度轨自动切换为深松烟墨与汝窑青 */
+    .chapter-rail.is-on-paper::before {
+      background: rgba(22, 27, 34, 0.18);
+    }
+    .chapter-rail.is-on-paper .rail-dot {
+      color: var(--paper-soft);
+    }
+    .chapter-rail.is-on-paper .rail-dot .pip {
+      border-color: rgba(22, 27, 34, 0.35);
+      background: var(--paper);
+    }
+    .chapter-rail.is-on-paper .rail-dot.is-active {
+      color: var(--paper-jade);
+    }
+    .chapter-rail.is-on-paper .rail-dot.is-active .pip {
+      background: var(--paper-jade);
+      border-color: var(--paper-jade);
+      box-shadow: 0 0 10px rgba(26, 91, 98, 0.38);
+    }
+
+    @media (max-width: 1360px) {
+      .chapter-rail { right: 12px; }
+      .chapter-rail .lbl { display: none; }
+      .chapter-rail .rail-dot:hover .lbl { display: inline; }
+    }
+
     @media (max-width: 1120px) {
       .chapter-rail { display: none; }
     }
@@ -824,7 +877,29 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 14px;
-      margin-bottom: 36px;
+      margin-bottom: 24px;
+    }
+
+    /* 首屏极克制出版物目录索引条 */
+    .hero-index-strip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: rgba(237, 233, 224, 0.62);
+      padding: 8px 18px;
+      border-top: 1px solid rgba(237, 233, 224, 0.1);
+      border-bottom: 1px solid rgba(237, 233, 224, 0.1);
+      margin-bottom: 22px;
+    }
+
+    .hero-index-strip .sep {
+      color: var(--gold);
+      opacity: 0.7;
     }
 
     /* 克制高级的中文轻柔下滑引导（点击直达下一屏） */
@@ -1243,18 +1318,310 @@
       color: var(--ink);
     }
 
-    /* ---------------- 03 经 · 81 章建筑坐标矩阵 ---------------- */
+    /* ---------------- 03 经 · 宣纸书房双场域深读馆 ---------------- */
+    .chapter-band.paper-band {
+      background:
+        radial-gradient(ellipse 75% 55% at 18% 12%, rgba(255, 252, 244, 0.85) 0%, transparent 65%),
+        radial-gradient(ellipse 65% 50% at 84% 88%, rgba(232, 224, 208, 0.55) 0%, transparent 65%),
+        var(--paper);
+      color: var(--paper-ink);
+      border-top: 1px solid rgba(223, 192, 125, 0.35);
+      border-bottom: 1px solid rgba(223, 192, 125, 0.35);
+      box-shadow: inset 0 24px 64px rgba(22, 27, 34, 0.05), inset 0 -24px 64px rgba(22, 27, 34, 0.05);
+    }
+
+    .paper-band .coord-label {
+      color: var(--paper-jade);
+      font-weight: 600;
+    }
+    .paper-band .coord-label::before {
+      background: var(--paper-jade);
+      opacity: 0.75;
+    }
+    .paper-band .display-title {
+      color: var(--paper-ink);
+    }
+    .paper-band .section-lead {
+      color: var(--paper-soft);
+    }
+
+    .paper-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 22px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--paper-line-strong);
+    }
+
+    .paper-switcher {
+      display: inline-flex;
+      border: 1px solid var(--paper-line-strong);
+      background: rgba(250, 247, 240, 0.72);
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .paper-tab {
+      padding: 8px 18px;
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--paper-soft);
+      transition: all 0.25s var(--ease);
+      white-space: nowrap;
+    }
+
+    .paper-tab:hover {
+      color: var(--paper-ink);
+    }
+
+    .paper-tab.is-active {
+      background: var(--paper-ink);
+      color: var(--paper-elev);
+    }
+
+    .paper-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .paper-chip {
+      padding: 6px 14px;
+      font-size: 12.5px;
+      letter-spacing: 0.04em;
+      border: 1px solid var(--paper-line-strong);
+      background: rgba(250, 247, 240, 0.6);
+      color: var(--paper-soft);
+      transition: all 0.22s var(--ease);
+    }
+
+    .paper-chip:hover {
+      border-color: var(--paper-jade);
+      color: var(--paper-jade);
+    }
+
+    .paper-chip.is-active {
+      border-color: var(--paper-jade);
+      background: var(--paper-jade);
+      color: #F7F4EC;
+    }
+
+    /* 精选深读长廊卡片 */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      padding: 26px 24px 22px;
+      background: var(--paper-elev);
+      border: 1px solid var(--paper-line);
+      box-shadow: 0 2px 10px rgba(22, 27, 34, 0.03);
+      transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+    }
+
+    .gallery-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--paper-jade);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.35s var(--ease);
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(26, 91, 98, 0.42);
+      box-shadow: 0 14px 32px rgba(22, 27, 34, 0.08);
+    }
+
+    .gallery-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .gallery-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .gallery-no {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--paper-jade);
+    }
+
+    .gallery-cat {
+      font-size: 11px;
+      padding: 2px 8px;
+      border: 1px solid var(--paper-line-strong);
+      color: var(--paper-soft);
+      letter-spacing: 0.04em;
+    }
+
+    .gallery-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--paper-ink);
+      margin-bottom: 12px;
+    }
+
+    .gallery-quote {
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: var(--paper-soft);
+      padding-left: 12px;
+      border-left: 2px solid var(--paper-vermilion);
+      margin-bottom: 14px;
+    }
+
+    .gallery-takeaway {
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--paper-ink);
+      margin-bottom: 20px;
+    }
+
+    .gallery-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--paper-line);
+      font-size: 12px;
+      color: var(--paper-muted);
+    }
+
+    .gallery-vid-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--paper-vermilion);
+      font-weight: 600;
+    }
+
+    .gallery-more {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--paper-jade);
+      font-weight: 600;
+    }
+
+    /* 81 章全文索引 & 实时检索 */
+    .paper-view-hidden {
+      display: none !important;
+    }
+
+    .paper-search-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .paper-search-box {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+      max-width: 520px;
+    }
+
+    .paper-search-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 40px 0 40px;
+      background: var(--paper-elev);
+      border: 1px solid var(--paper-line-strong);
+      color: var(--paper-ink);
+      font-size: 14.5px;
+      outline: none;
+      transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+
+    .paper-search-input::placeholder {
+      color: var(--paper-muted);
+    }
+
+    .paper-search-input:focus {
+      border-color: var(--paper-jade);
+      box-shadow: 0 0 0 3px rgba(26, 91, 98, 0.1);
+    }
+
+    .paper-search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--paper-muted);
+      pointer-events: none;
+    }
+
+    .paper-search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: var(--paper-muted);
+    }
+
+    .paper-search-clear.is-show {
+      display: inline-flex;
+    }
+
+    .paper-search-clear:hover {
+      background: rgba(22, 27, 34, 0.08);
+      color: var(--paper-ink);
+    }
+
+    .paper-search-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--paper-muted);
+    }
+
     .chapters-grid {
       display: grid;
       grid-template-columns: repeat(9, minmax(0, 1fr));
-      border-top: 1px solid var(--hairline);
-      border-left: 1px solid var(--hairline);
+      border-top: 1px solid var(--paper-line-strong);
+      border-left: 1px solid var(--paper-line-strong);
     }
 
     .ch-cell {
       aspect-ratio: 1.15 / 1;
-      border-right: 1px solid var(--hairline);
-      border-bottom: 1px solid var(--hairline);
+      border-right: 1px solid var(--paper-line-strong);
+      border-bottom: 1px solid var(--paper-line-strong);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1262,20 +1629,22 @@
       gap: 4px;
       font-family: var(--font-mono);
       font-size: 13px;
-      color: var(--muted);
-      background: rgba(9, 12, 17, 0.35);
-      transition: all 0.25s var(--ease);
+      color: var(--paper-muted);
+      background: rgba(250, 247, 240, 0.45);
+      transition: all 0.22s var(--ease);
       position: relative;
+      padding: 6px 4px;
     }
 
     .ch-cell:hover {
-      background: rgba(223, 192, 125, 0.12);
-      color: var(--ink);
+      background: rgba(26, 91, 98, 0.1);
+      color: var(--paper-ink);
     }
 
     .ch-cell.is-featured {
-      color: var(--ink);
-      background: rgba(20, 26, 34, 0.62);
+      color: var(--paper-ink);
+      font-weight: 600;
+      background: var(--paper-elev);
     }
 
     .ch-cell.is-featured::after {
@@ -1283,20 +1652,16 @@
       width: 5px;
       height: 5px;
       border-radius: 50%;
-      background: var(--gold);
+      background: var(--paper-vermilion);
       position: absolute;
       bottom: 8px;
     }
 
-    .ch-cell.is-selected {
-      background: var(--vermilion);
-      color: #FAF4E8;
-    }
-
     .ch-cell .ch-tag {
       font-family: var(--font-serif);
-      font-size: 10px;
-      color: var(--gold);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--paper-jade);
       letter-spacing: 0.04em;
     }
 
@@ -1307,8 +1672,8 @@
       gap: 20px;
       margin-top: 18px;
       font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--muted);
+      font-size: 11.5px;
+      color: var(--paper-muted);
     }
 
     .legend-dot {
@@ -1316,8 +1681,17 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--gold);
+      background: var(--paper-vermilion);
       margin-right: 6px;
+    }
+
+    .paper-empty {
+      padding: 44px 24px;
+      text-align: center;
+      border: 1px dashed var(--paper-line-strong);
+      color: var(--paper-soft);
+      font-size: 14px;
+      grid-column: 1 / -1;
     }
 
     /* ---------------- 04 问 · 此时此刻（现实两难推演台） ---------------- */
@@ -1380,22 +1754,41 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
-      background: linear-gradient(135deg, rgba(16, 22, 30, 0.6), rgba(7, 9, 12, 0.7));
+      gap: 20px;
+      background:
+        radial-gradient(ellipse 90% 60% at 100% 0%, rgba(223, 192, 125, 0.08), transparent 60%),
+        linear-gradient(145deg, rgba(16, 22, 30, 0.85), rgba(7, 9, 12, 0.92));
       transition: opacity 0.35s var(--ease);
+      position: relative;
     }
 
     .oracle-result-side.is-thinking {
       opacity: 0.28;
     }
 
+    .oracle-note-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .oracle-note-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+    }
+
     .oracle-classic {
       font-family: var(--font-serif);
-      font-size: clamp(22px, 2.8vw, 32px);
+      font-size: clamp(22px, 2.8vw, 31px);
       font-weight: 600;
-      line-height: 1.45;
+      line-height: 1.48;
       color: var(--ink);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .oracle-question {
@@ -1404,62 +1797,107 @@
       color: var(--gold);
       padding-left: 14px;
       border-left: 2px solid var(--vermilion);
-      line-height: 1.7;
+      line-height: 1.72;
     }
 
     .oracle-boundary {
-      padding: 14px 16px;
-      border: 1px solid rgba(194, 59, 43, 0.32);
-      background: rgba(194, 59, 43, 0.08);
+      padding: 15px 18px;
+      border: 1px solid rgba(194, 59, 43, 0.36);
+      background: rgba(194, 59, 43, 0.09);
       font-size: 13.5px;
       color: var(--ink-soft);
-      line-height: 1.7;
+      line-height: 1.74;
     }
 
-    /* ---------------- 05 席 · 100 位同行者 & 四端官方矩阵 ---------------- */
-    .voices-grid {
-      display: grid;
-      grid-template-columns: repeat(20, minmax(0, 1fr));
-      gap: 6px;
-      margin-bottom: 24px;
-    }
-
-    .seat-dot {
-      aspect-ratio: 1;
-      border: 1px solid var(--hairline);
-      background: rgba(14, 18, 24, 0.55);
+    /* ---------------- 05 席 · 深圳茶桌语录墙 & 100 席进度条 ---------------- */
+    .seat-progress-bar {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-mono);
-      font-size: 9px;
-      color: rgba(142, 151, 163, 0.65);
-      transition: all 0.22s var(--ease);
-    }
-
-    .seat-dot.is-lit {
-      background: rgba(223, 192, 125, 0.16);
-      border-color: var(--gold);
-      color: var(--gold);
-      font-weight: 600;
-    }
-
-    .seat-dot:hover {
-      border-color: var(--gold);
-      color: var(--ink);
-      transform: scale(1.12);
-    }
-
-    .seat-detail {
-      padding: 20px 24px;
-      border: 1px solid var(--hairline);
-      background: rgba(12, 16, 21, 0.68);
-      display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 64px;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 18px 22px;
+      border: 1px solid var(--hairline);
+      background: rgba(12, 16, 21, 0.65);
+      margin-bottom: 22px;
+    }
+
+    .seat-progress-meta {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .seat-progress-num {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+    }
+
+    .seat-progress-track {
+      flex: 1;
+      min-width: 180px;
+      height: 4px;
+      background: rgba(237, 233, 224, 0.12);
+      overflow: hidden;
+    }
+
+    .seat-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--vermilion) 0%, var(--gold) 100%);
+      transition: width 0.8s var(--ease);
+    }
+
+    .voices-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .voice-quote-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 22px 20px;
+      border: 1px solid var(--hairline);
+      background: rgba(11, 15, 20, 0.68);
+      transition: border-color 0.3s var(--ease), transform 0.3s var(--ease);
+    }
+
+    .voice-quote-card:hover {
+      border-color: var(--gold-dim);
+      transform: translateY(-2px);
+    }
+
+    .voice-quote-text {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--ink);
+    }
+
+    .voice-quote-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--hairline);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .voice-quote-name {
+      color: var(--gold);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
     }
 
     /* 正规网站级紧凑关注矩阵（1:1 纯净方码 + 极简圆形图标按钮） */
@@ -1664,6 +2102,190 @@
       max-width: 1120px;
       margin: 0 auto;
       padding: clamp(40px, 6vw, 76px) clamp(20px, 4.5vw, 44px) 100px;
+    }
+
+    .scene-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .scene-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      border: 1px solid var(--hairline-strong);
+      color: var(--ink-soft);
+      transition: all 0.22s var(--ease);
+      white-space: nowrap;
+    }
+
+    .scene-toggle-btn:hover,
+    .scene-toggle-btn.is-active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(223, 192, 125, 0.1);
+    }
+
+    /* 大字舒适阅读模式（剧场 & 单章通用） */
+    .scene-overlay.is-large-text .theater-act-text {
+      font-size: clamp(23px, 3.2vw, 34px);
+      line-height: 1.8;
+    }
+    .scene-overlay.is-large-text .analysis-box p,
+    .scene-overlay.is-large-text .chapter-reader-note {
+      font-size: 17.5px;
+      line-height: 1.95;
+    }
+    .scene-overlay.is-large-text .chapter-reader-quote {
+      font-size: clamp(26px, 3.6vw, 36px);
+      line-height: 1.8;
+    }
+
+    /* 单章精读：出版级宣纸书房模式（默认） */
+    .scene-overlay.paper-mode {
+      background:
+        radial-gradient(ellipse 75% 45% at 20% 0%, rgba(255, 253, 248, 0.9), transparent 65%),
+        var(--paper);
+      color: var(--paper-ink);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    .scene-overlay.paper-mode .scene-bg-photo {
+      display: none;
+    }
+    .scene-overlay.paper-mode .scene-topbar {
+      background: rgba(243, 239, 230, 0.94);
+      border-bottom: 1px solid var(--paper-line-strong);
+      color: var(--paper-ink);
+    }
+    .scene-overlay.paper-mode .back-btn,
+    .scene-overlay.paper-mode .scene-toggle-btn {
+      border-color: var(--paper-line-strong);
+      color: var(--paper-ink);
+      background: rgba(250, 247, 240, 0.72);
+    }
+    .scene-overlay.paper-mode .back-btn:hover,
+    .scene-overlay.paper-mode .scene-toggle-btn:hover,
+    .scene-overlay.paper-mode .scene-toggle-btn.is-active {
+      border-color: var(--paper-jade);
+      color: var(--paper-jade);
+      background: var(--paper-jade-bg);
+    }
+    .scene-overlay.paper-mode .coord-label {
+      color: var(--paper-jade);
+      font-weight: 600;
+    }
+    .scene-overlay.paper-mode .coord-label::before {
+      background: var(--paper-jade);
+    }
+    .scene-overlay.paper-mode .display-title {
+      color: var(--paper-ink);
+    }
+    .scene-overlay.paper-mode .chapter-reader-quote {
+      color: var(--paper-ink);
+      border-left-color: var(--paper-jade);
+    }
+    .scene-overlay.paper-mode .chapter-reader-box {
+      background: var(--paper-elev);
+      border: 1px solid var(--paper-line-strong);
+      border-top: 2px solid var(--paper-jade);
+      color: var(--paper-soft);
+    }
+    .scene-overlay.paper-mode .chapter-reader-box.is-boundary {
+      background: var(--paper-vermilion-bg);
+      border-color: rgba(184, 59, 46, 0.28);
+      border-top: 2px solid var(--paper-vermilion);
+      color: var(--paper-ink);
+    }
+    .scene-overlay.paper-mode .chapter-reader-box .box-label {
+      color: var(--paper-jade);
+    }
+    .scene-overlay.paper-mode .chapter-reader-box.is-boundary .box-label {
+      color: var(--paper-vermilion);
+    }
+    .scene-overlay.paper-mode .chapter-video-link-card {
+      background: var(--paper-elev);
+      border: 1px solid var(--paper-line-strong);
+      color: var(--paper-ink);
+    }
+    .scene-overlay.paper-mode .chapter-reader-note {
+      color: var(--paper-soft);
+    }
+
+    .chapter-reader-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .chapter-reader-quote {
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 3vw, 31px);
+      line-height: 1.7;
+      color: var(--ink);
+      margin: 28px 0 36px;
+      padding: 6px 0 6px 22px;
+      border-left: 3px solid var(--gold);
+    }
+
+    .chapter-reader-box {
+      padding: 24px 26px;
+      border: 1px solid var(--hairline-strong);
+      border-top: 2px solid var(--gold);
+      background: rgba(10, 14, 19, 0.78);
+      margin-bottom: 20px;
+    }
+
+    .chapter-reader-box.is-boundary {
+      border-color: rgba(194, 59, 43, 0.36);
+      border-top-color: var(--vermilion);
+      background: rgba(194, 59, 43, 0.08);
+    }
+
+    .chapter-reader-box .box-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .chapter-reader-box.is-boundary .box-label {
+      color: #F4A298;
+    }
+
+    .chapter-reader-note {
+      font-size: 15.5px;
+      line-height: 1.88;
+      color: var(--ink-soft);
+    }
+
+    .chapter-video-link-card {
+      margin-top: 32px;
+      padding: 22px 24px;
+      border: 1px solid var(--hairline-strong);
+      background: rgba(12, 16, 21, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .scene-overlay.paper-mode .btn-reader-primary {
+      background: var(--paper-jade);
+      border-color: var(--paper-jade);
+      color: #F7F4EC;
+    }
+    .scene-overlay.paper-mode .btn-reader-primary:hover {
+      background: #14484E;
+      border-color: #14484E;
+      color: #FFFFFF;
     }
 
     /* 雨夜剧场三幕独白排版 */
@@ -1902,9 +2524,10 @@
       .theater-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .people-showcase { grid-template-columns: 1fr; }
       .quick-clips-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .chapters-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .voices-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .matrix-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .voices-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); }
       .long-video-box { grid-template-columns: 1fr; }
       .nav-links { font-size: 14px; gap: 6px; }
       .nav-links a { padding: 7px 8px; }
@@ -1931,7 +2554,16 @@
       .person-feature { grid-template-columns: 1fr; }
       .person-photo-wrap::after { background: linear-gradient(180deg, transparent 55%, rgba(11, 14, 19, 0.96) 100%); }
       .quick-clips-bar { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
       .chapters-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .voices-cards-grid { grid-template-columns: 1fr; }
+      .seat-progress-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+      .seat-progress-track { flex: none; width: 100%; }
+      .paper-controls-row { flex-direction: column; align-items: stretch; }
+      .paper-switcher { width: 100%; }
+      .paper-tab { flex: 1; text-align: center; padding: 8px 10px; font-size: 13px; }
+      .scene-topbar { height: auto; min-height: 58px; padding: 10px 14px; flex-wrap: wrap; gap: 8px; }
+      .scene-topbar .back-btn { padding: 6px 10px; font-size: 12px; }
       .oracle-panel { grid-template-columns: 1fr; }
       .oracle-input-side { border-right: none; border-bottom: 1px solid var(--hairline); }
       .matrix-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -1974,11 +2606,11 @@
       </a>
 
       <nav class="nav-links" aria-label="主线导航">
-        <a href="#theaters"><span class="num">01</span>境·命题剧场</a>
-        <a href="#people"><span class="num">02</span>人·人物专访</a>
-        <a href="#chapters"><span class="num">03</span>经·81章解构</a>
-        <a href="#oracle"><span class="num">04</span>问·此时此刻</a>
-        <a href="#voices"><span class="num">05</span>席·同行者</a>
+        <a href="#people"><span class="num">01</span>人·人物专访</a>
+        <a href="#theaters"><span class="num">02</span>境·命题剧场</a>
+        <a href="#chapters"><span class="num">03</span>经·道德经深读</a>
+        <a href="#oracle"><span class="num">04</span>问·决策镜</a>
+        <a href="#voices"><span class="num">05</span>席·共读与关注</a>
       </nav>
 
       <div class="nav-right">
@@ -1990,24 +2622,25 @@
         </button>
       </div>
     </div>
+    <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
   </header>
 
   <!-- 手机/窄屏端吸顶横向 5 板块快捷导航条 -->
   <nav class="mobile-subnav" id="mobileSubnav" aria-label="快速板块导航">
     <div class="mobile-subnav-inner">
-      <a href="#theaters" data-spy="theaters"><span class="num">01</span>命题剧场</a>
-      <a href="#people" data-spy="people"><span class="num">02</span>人物专访</a>
-      <a href="#chapters" data-spy="chapters"><span class="num">03</span>81章解构</a>
-      <a href="#oracle" data-spy="oracle"><span class="num">04</span>问·此刻</a>
-      <a href="#voices" data-spy="voices"><span class="num">05</span>同行者</a>
+      <a href="#people" data-spy="people"><span class="num">01</span>人物专访</a>
+      <a href="#theaters" data-spy="theaters"><span class="num">02</span>命题剧场</a>
+      <a href="#chapters" data-spy="chapters"><span class="num">03</span>道德经深读</a>
+      <a href="#oracle" data-spy="oracle"><span class="num">04</span>决策镜</a>
+      <a href="#voices" data-spy="voices"><span class="num">05</span>共读关注</a>
       <a class="is-cta" href="https://docs.qq.com/form/page/DZnFNdm1Wd3NTWGlx" target="_blank" rel="noopener noreferrer">留言·报名 ↗</a>
     </div>
   </nav>
 
   <!-- 桌面端右侧极简五幕卷轴进度轨 -->
   <aside class="chapter-rail" id="chapterRail" aria-label="页面章节进度">
-    <a class="rail-dot" href="#theaters" data-spy="theaters"><span class="lbl">01 境</span><span class="pip"></span></a>
-    <a class="rail-dot" href="#people" data-spy="people"><span class="lbl">02 人</span><span class="pip"></span></a>
+    <a class="rail-dot" href="#people" data-spy="people"><span class="lbl">01 人</span><span class="pip"></span></a>
+    <a class="rail-dot" href="#theaters" data-spy="theaters"><span class="lbl">02 境</span><span class="pip"></span></a>
     <a class="rail-dot" href="#chapters" data-spy="chapters"><span class="lbl">03 经</span><span class="pip"></span></a>
     <a class="rail-dot" href="#oracle" data-spy="oracle"><span class="lbl">04 问</span><span class="pip"></span></a>
     <a class="rail-dot" href="#voices" data-spy="voices"><span class="lbl">05 席</span><span class="pip"></span></a>
@@ -2021,11 +2654,11 @@
   <!-- 手机端全屏导航抽屉 -->
   <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
     <div class="drawer-links">
-      <a href="#theaters" class="drawer-link"><span>境 · 人生命题剧场</span><span class="num">01</span></a>
-      <a href="#people" class="drawer-link"><span>人 · 人物深度专访</span><span class="num">02</span></a>
-      <a href="#chapters" class="drawer-link"><span>经 · 道德经 81 章</span><span class="num">03</span></a>
-      <a href="#oracle" class="drawer-link"><span>问 · 此时此刻</span><span class="num">04</span></a>
-      <a href="#voices" class="drawer-link"><span>席 · 100 位同行者与矩阵</span><span class="num">05</span></a>
+      <a href="#people" class="drawer-link"><span>人 · 人物深度专访</span><span class="num">01</span></a>
+      <a href="#theaters" class="drawer-link"><span>境 · 人生命题剧场</span><span class="num">02</span></a>
+      <a href="#chapters" class="drawer-link"><span>经 · 《道德经》深读馆</span><span class="num">03</span></a>
+      <a href="#oracle" class="drawer-link"><span>问 · 现实两难决策镜</span><span class="num">04</span></a>
+      <a href="#voices" class="drawer-link"><span>席 · 深圳茶桌与关注</span><span class="num">05</span></a>
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);">
       <span>深圳《道德经》读书会</span>
@@ -2049,8 +2682,16 @@
         <p class="hero-sub hero-anim" style="--hd:350ms;">不造神<em>·</em>不演戏<em>·</em>只聊真实两难</p>
 
         <div class="hero-cta hero-anim" style="--hd:440ms;">
-          <button type="button" class="btn btn-gold" id="heroEnterTheater" data-cursor="ENTER">潜入雨夜剧场 →</button>
-          <button type="button" class="btn" id="heroEnterStone" data-cursor="WATCH">看首期专访 · Stone 哥</button>
+          <button type="button" class="btn btn-gold" id="heroEnterStone" data-cursor="WATCH">看首期专访 · Stone 哥 ▶</button>
+          <button type="button" class="btn" id="heroEnterTheater" data-cursor="ENTER">潜入雨夜剧场 →</button>
+        </div>
+
+        <div class="hero-index-strip hero-anim" style="--hd:520ms;" aria-label="档案目录概览">
+          <span>NO.01 Stone 哥 6+1 全集</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span>6 场深圳雨夜独白</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span>81 章实战拆解</span>
         </div>
       </div>
 
@@ -2064,29 +2705,12 @@
       </button>
     </section>
 
-    <!-- 01 境 · 人生命题雨夜剧场 -->
-    <section class="chapter-band" id="theaters">
-      <div class="wrap">
-        <div class="band-header reveal">
-          <div>
-            <div class="coord-label">01 / LIFE CINEMA · 人生命题剧场</div>
-            <h2 class="display-title">暴雨落在深圳，<br>老子只留一句话。</h2>
-          </div>
-          <p class="section-lead">
-            深圳的夜晚不缺道理，缺一句在暴雨里听得进去的话。六个现实切口，六场深夜独白。
-          </p>
-        </div>
-
-        <div class="theater-grid reveal" id="theaterGrid"></div>
-      </div>
-    </section>
-
-    <!-- 02 人 · 人物深度专访馆（每周一位 · 1 长 + 8–15 短） -->
+    <!-- 01 人 · 人物深度专访馆（每周一位 · 6 短 + 压轴完整版） -->
     <section class="chapter-band" id="people">
       <div class="wrap">
         <div class="band-header reveal">
           <div>
-            <div class="coord-label">02 / PORTRAITS · 人物深度专访</div>
+            <div class="coord-label">01 / PORTRAITS · 人物深度专访</div>
             <h2 class="display-title">每周一张桌子，<br>把真话录进档案。</h2>
           </div>
           <p class="section-lead">
@@ -2102,36 +2726,77 @@
       </div>
     </section>
 
-    <!-- 03 经 · 《道德经》81 章解构矩阵 -->
-    <section class="chapter-band" id="chapters">
+    <!-- 02 境 · 人生命题雨夜剧场 -->
+    <section class="chapter-band" id="theaters">
       <div class="wrap">
         <div class="band-header reveal">
           <div>
-            <div class="coord-label">03 / THE 81 CHAPTERS · 道德经解构</div>
-            <h2 class="display-title">五千言，八十一座坐标。</h2>
+            <div class="coord-label">02 / LIFE CINEMA · 人生命题剧场</div>
+            <h2 class="display-title">暴雨落在深圳，<br>老子只留一句话。</h2>
           </div>
           <p class="section-lead">
-            八十一章，不是古书目录，而是八十一枚校准现实的坐标。
+            深圳的夜晚不缺道理，缺一句在暴雨里听得进去的话。六个现实切口，六场深夜独白。
           </p>
         </div>
 
-        <div class="chapters-grid reveal" id="chaptersGrid"></div>
-        <div class="chapter-legend reveal">
-          <span><i class="legend-dot"></i>已收录深读札记</span>
+        <div class="theater-grid reveal" id="theaterGrid"></div>
+      </div>
+    </section>
+
+    <!-- 03 经 · 《道德经》深读馆（宣纸书房双场域） -->
+    <section class="chapter-band paper-band" id="chapters">
+      <div class="wrap">
+        <div class="band-header reveal">
+          <div>
+            <div class="coord-label">03 / THE 81 CHAPTERS · 道德经深读馆</div>
+            <h2 class="display-title">五千言，八十一座坐标。</h2>
+          </div>
+          <p class="section-lead">
+            退出电影暗房，翻开一页温润宣纸。先读精校札记，再按章号或关键词检索五千言。
+          </p>
+        </div>
+
+        <div class="paper-controls-row reveal">
+          <div class="paper-switcher" role="tablist" aria-label="深读馆视图切换">
+            <button type="button" class="paper-tab is-active" id="tabGallery" role="tab" aria-selected="true" aria-controls="chGalleryView">精选深读长廊</button>
+            <button type="button" class="paper-tab" id="tabIndex" role="tab" aria-selected="false" aria-controls="chIndexView">81 章全文索引 &amp; 检索</button>
+          </div>
+
+          <div class="paper-filter-bar" id="chapterCategoryBar" aria-label="精选章节主题筛选"></div>
+        </div>
+
+        <div id="chGalleryView" class="reveal">
+          <div class="gallery-grid" id="chapterGalleryGrid"></div>
+        </div>
+
+        <div id="chIndexView" class="paper-view-hidden">
+          <div class="paper-search-row">
+            <div class="paper-search-box">
+              <svg class="paper-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input type="search" id="chapterSearchInput" class="paper-search-input" placeholder="输入章号（如 23）或关键词（如 不争、水、知止、风）…" aria-label="检索道德经章节">
+              <button type="button" id="chapterSearchClear" class="paper-search-clear" aria-label="清空搜索">✕</button>
+            </div>
+            <div class="paper-search-meta" id="chapterSearchMeta">共 81 章 · 已精读 11 章</div>
+          </div>
+
+          <div class="chapters-grid" id="chaptersGrid"></div>
+          <div class="chapter-legend">
+            <span><i class="legend-dot"></i>已收录深圳实战深读札记与关联切片</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 04 问 · 此时此刻（现实两难推演台） -->
+    <!-- 04 问 · 现实两难决策镜 -->
     <section class="chapter-band" id="oracle">
       <div class="wrap">
         <div class="band-header reveal">
           <div>
-            <div class="coord-label">04 / DILEMMA MIRROR · 问·此时此刻</div>
+            <div class="coord-label">04 / DILEMMA MIRROR · 现实两难决策镜</div>
             <h2 class="display-title">把此刻的难处摆上桌。</h2>
           </div>
           <p class="section-lead">
-            写下你眼下正在权衡的一件难事。星尘收敛之后，会给出一条对应的《道德经》原典、一句反问、一条反证边界，以及站内最相关的一支对谈切片。
+            写下眼下正在权衡的一件难事，对照一条《道德经》原典、一句反问、一条反证边界，以及站内最相关的一支对谈切片。
           </p>
         </div>
 
@@ -2139,7 +2804,7 @@
           <div class="oracle-input-side">
             <div>
               <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;color:var(--gold);margin-bottom:12px;">INPUT · 你的真实两难</div>
-              <textarea id="oracleInput" class="oracle-textarea" placeholder="例如：手里存了点钱，想继续死磕创业，还是先回去打工稳住现金流？"></textarea>
+              <textarea id="oracleInput" class="oracle-textarea" placeholder="例如：爆品刚起量就被同行低价抄袭，是降价死磕还是重筑壁垒？"></textarea>
             </div>
             <div>
               <div class="oracle-chips" id="oracleChips">
@@ -2160,12 +2825,12 @@
       </div>
     </section>
 
-    <!-- 05 席 · 100 位同行者 & 四端官方矩阵 -->
+    <!-- 05 席 · 深圳茶桌与关注 -->
     <section class="chapter-band" id="voices">
       <div class="wrap">
         <div class="band-header reveal">
           <div>
-            <div class="coord-label">05 / 100 VOICES &amp; CHANNELS · 同行者与矩阵</div>
+            <div class="coord-label">05 / TEA TABLE &amp; CHANNELS · 深圳茶桌与关注</div>
             <h2 class="display-title">一百个席位，<br>下一支麦递给你。</h2>
           </div>
           <p class="section-lead">
@@ -2173,8 +2838,8 @@
           </p>
         </div>
 
-        <div class="voices-grid reveal" id="voicesGrid" aria-label="100位深圳同行者席位矩阵"></div>
-        <div class="seat-detail reveal" id="seatDetail" style="margin-bottom:28px;"></div>
+        <div class="seat-progress-bar reveal" id="seatProgressBar"></div>
+        <div class="voices-cards-grid reveal" id="voicesCardsGrid"></div>
 
         <div class="salon-cta-card reveal">
           <div style="flex:1;min-width:260px;">
@@ -2203,9 +2868,9 @@
         <span style="font-family:var(--font-serif);color:var(--ink);font-size:15px;">老子开麦｜道德经深读局</span>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:18px;">
-        <a href="#theaters">命题剧场</a>
         <a href="#people">人物专访</a>
-        <a href="#chapters">81章解构</a>
+        <a href="#theaters">命题剧场</a>
+        <a href="#chapters">道德经深读</a>
         <a href="https://space.bilibili.com/3706926418364418" target="_blank" rel="noopener noreferrer">B 站空间 ↗</a>
         <a href="https://docs.qq.com/form/page/DZnFNdm1Wd3NTWGlx" target="_blank" rel="noopener noreferrer">留笺与共读 ↗</a>
         <a href="https://github.com/strongqiang100/laozi-open-mic" target="_blank" rel="noopener noreferrer">档案源码 ↗</a>
@@ -2220,7 +2885,10 @@
     <div class="scene-topbar">
       <button type="button" class="back-btn" data-close-scene="theaterScene">← 返回主线</button>
       <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.18em;color:var(--gold);" id="theaterTopLabel">LIFE CINEMA</div>
-      <button type="button" class="back-btn" id="theaterNextBtn">下一幕 →</button>
+      <div class="scene-controls">
+        <button type="button" class="scene-toggle-btn" id="theaterFontToggle" aria-label="切换阅读字号">标准 / 大字</button>
+        <button type="button" class="back-btn" id="theaterNextBtn">下一幕 →</button>
+      </div>
     </div>
     <div class="scene-body" id="theaterSceneBody"></div>
   </div>
@@ -2236,12 +2904,14 @@
   </div>
 
   <!-- ======================== 全屏沉浸子场景：道德经单章精读 ======================== -->
-  <div class="scene-overlay" id="chapterScene" role="dialog" aria-modal="true" aria-label="道德经单章精读">
+  <div class="scene-overlay paper-mode" id="chapterScene" role="dialog" aria-modal="true" aria-label="道德经单章精读">
     <img class="scene-bg-photo" src="assets/scene-scroll.jpg" alt="" aria-hidden="true" style="opacity:0.16;">
     <div class="scene-topbar">
       <button type="button" class="back-btn" data-close-scene="chapterScene">← 返回主线</button>
-      <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.18em;color:var(--gold);" id="chapterTopLabel">CHAPTER 01 / 81</div>
-      <div style="display:flex;gap:8px;">
+      <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.18em;" id="chapterTopLabel">CHAPTER 01 / 81</div>
+      <div class="scene-controls">
+        <button type="button" class="scene-toggle-btn" id="chapterFontToggle" aria-label="切换阅读字号">标准 / 大字</button>
+        <button type="button" class="scene-toggle-btn" id="chapterThemeToggle" aria-label="切换宣纸或夜读主题">宣纸 / 夜读</button>
         <button type="button" class="back-btn" id="chapterPrevBtn">上一章</button>
         <button type="button" class="back-btn" id="chapterNextBtn">下一章</button>
       </div>
@@ -2569,11 +3239,14 @@
       const scrollCueBtn = document.getElementById("scrollCueBtn");
       const heroParallax = document.getElementById("heroParallax");
       const backTopBtn = document.getElementById("backTopBtn");
+      const readingProgress = document.getElementById("readingProgress");
+      const chapterRail = document.getElementById("chapterRail");
+      const chaptersBand = document.getElementById("chapters");
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       if (scrollCueBtn) {
         scrollCueBtn.addEventListener("click", () => {
-          document.getElementById("theaters").scrollIntoView({ behavior: "smooth" });
+          document.getElementById("people").scrollIntoView({ behavior: "smooth" });
         });
       }
       if (backTopBtn) {
@@ -2582,7 +3255,7 @@
         });
       }
 
-      const spyIds = ["theaters", "people", "chapters", "oracle", "voices"];
+      const spyIds = ["people", "theaters", "chapters", "oracle", "voices"];
       const spyLinks = Array.from(document.querySelectorAll("[data-spy]"));
       const mobileSubnav = document.getElementById("mobileSubnav");
       let lastActiveSpy = "";
@@ -2590,6 +3263,16 @@
       function updateScrollUI() {
         const y = window.scrollY || 0;
         const isDesktop = window.innerWidth > 920;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        if (readingProgress) {
+          const ratio = Math.min(1, Math.max(0, y / maxScroll));
+          readingProgress.style.transform = `scaleX(${ratio.toFixed(4)})`;
+        }
+        if (chapterRail && chaptersBand) {
+          const rect = chaptersBand.getBoundingClientRect();
+          const midY = window.innerHeight * 0.5;
+          chapterRail.classList.toggle("is-on-paper", rect.top <= midY && rect.bottom >= midY);
+        }
         if (scrollCueBtn) scrollCueBtn.classList.toggle("is-hidden", y > 140);
         if (backTopBtn) backTopBtn.classList.toggle("is-show", y > 900);
         if (heroParallax) {
@@ -2669,26 +3352,27 @@
         return `<button type="button" class="social-icon-btn" data-open-qr="${esc(p.id)}" title="${esc(p.name)} · 查看二维码" aria-label="${esc(p.name)}">${ICONS[p.id]}</button>`;
       }).join("");
 
-      /* ---------------- 6. 渲染 01 境 · 雨夜命题剧场 ---------------- */
+      /* ---------------- 6. 渲染 02 境 · 雨夜命题剧场 ---------------- */
       const theaterGrid = document.getElementById("theaterGrid");
       theaterGrid.innerHTML = D.theaters.map((th, i) => `
         <button type="button" class="theater-cell glow-card stagger-item" style="--d:${i * 55}ms;" data-open-theater="${esc(th.id)}" data-cursor="ENTER">
           <div>
             <div class="theater-idx">
-              <span>SCENE ${esc(th.index)}</span>
-              <span>${esc(th.en)}</span>
+              <span>SCENE ${esc(th.index)} · ${esc(th.chapterRef)}</span>
+              <span>约 2 分钟</span>
             </div>
             <h3 class="theater-title">${esc(th.title)}</h3>
+            <p style="font-family:var(--font-mono);font-size:10.5px;color:rgba(223,192,125,0.78);letter-spacing:0.06em;margin-bottom:10px;">${esc(th.scene)}</p>
             <p class="theater-mood">${esc(th.moodLine)}</p>
           </div>
           <div class="theater-foot">
-            <span>${esc(th.chapterRef)}</span>
-            <span>进入雨夜剧场 →</span>
+            <span>${esc(th.en)}</span>
+            <span>进入独白 →</span>
           </div>
         </button>
       `).join("");
 
-      /* ---------------- 7. 渲染 02 人 · 人物深度专访 ---------------- */
+      /* ---------------- 7. 渲染 01 人 · 人物深度专访 ---------------- */
       const stone = D.people[0];
       const nextG = D.people[1];
       document.getElementById("peopleShowcase").innerHTML = `
@@ -2742,7 +3426,7 @@
           <button type="button" class="clip-card glow-card stagger-item ${isLive ? "is-live-card" : "is-upcoming"}"${delayStyle} data-play-short="${esc(v.id)}" data-cursor="${isLive ? "PLAY" : "PREVIEW"}">
             <div class="clip-thumb">
               <img src="${esc(v.cover)}" alt="${esc(v.title)}" loading="lazy">
-              <span class="clip-badge ${isLive ? "is-live" : ""}">${isLive ? "PLAY" : "ARCHIVE"}</span>
+              <span class="clip-badge ${isLive ? "is-live" : ""}">${isLive ? "可播" : "即将呈现"}</span>
               <span class="clip-dur">${esc(v.duration)}</span>
               <span class="clip-play-dot" aria-hidden="true">
                 <span class="clip-play-circle">
@@ -2761,38 +3445,159 @@
         `;
       }
 
-      /* ---------------- 8. 渲染 03 经 · 81 章矩阵 ---------------- */
-      const chGrid = document.getElementById("chaptersGrid");
-      const chCells = [];
-      for (let i = 1; i <= 81; i++) {
-        const feat = D.featuredChapters[i];
-        chCells.push(`
-          <button type="button" class="ch-cell ${feat ? "is-featured" : ""}" data-open-chapter="${i}" data-cursor="${String(i).padStart(2, "0")}">
-            <span>${String(i).padStart(2, "0")}</span>
-            ${feat ? `<span class="ch-tag">${esc(feat.title.slice(0, 4))}</span>` : ""}
-          </button>
-        `);
-      }
-      chGrid.innerHTML = chCells.join("");
+      /* ---------------- 8. 渲染 03 经 · 宣纸书房（精选深读长廊 + 81 章全文索引检索） ---------------- */
+      const featuredNums = Object.keys(D.featuredChapters).map(Number).sort((a, b) => a - b);
+      const chCategories = ["全部", "商道破局", "处世边界", "修心定力", "周期规律"];
+      let activeChCategory = "全部";
+      let chapterSearchQuery = "";
 
-      /* ---------------- 9. 渲染 04 问 · 此时此刻 ---------------- */
+      const chCatBar = document.getElementById("chapterCategoryBar");
+      const chGalleryGrid = document.getElementById("chapterGalleryGrid");
+      const chGrid = document.getElementById("chaptersGrid");
+      const chGalleryView = document.getElementById("chGalleryView");
+      const chIndexView = document.getElementById("chIndexView");
+      const tabGallery = document.getElementById("tabGallery");
+      const tabIndex = document.getElementById("tabIndex");
+      const chSearchInput = document.getElementById("chapterSearchInput");
+      const chSearchClear = document.getElementById("chapterSearchClear");
+      const chSearchMeta = document.getElementById("chapterSearchMeta");
+
+      function renderChapterCats() {
+        chCatBar.innerHTML = chCategories.map((cat) => {
+          const cnt = cat === "全部"
+            ? featuredNums.length
+            : featuredNums.filter((n) => D.featuredChapters[n].category === cat).length;
+          return `<button type="button" class="paper-chip ${cat === activeChCategory ? "is-active" : ""}" data-ch-cat="${esc(cat)}">${esc(cat)} (${cnt})</button>`;
+        }).join("");
+      }
+
+      function renderChapterGallery() {
+        const list = activeChCategory === "全部"
+          ? featuredNums
+          : featuredNums.filter((n) => D.featuredChapters[n].category === activeChCategory);
+        chGalleryGrid.innerHTML = list.map((n) => {
+          const f = D.featuredChapters[n];
+          const rec = findShortById(f.shortId);
+          return `
+            <button type="button" class="gallery-card" data-open-chapter="${n}" data-cursor="READ">
+              <div>
+                <div class="gallery-head">
+                  <span class="gallery-no">第 ${String(n).padStart(2, "0")} 章</span>
+                  <span class="gallery-cat">${esc(f.category || "精读")}</span>
+                </div>
+                <h3 class="gallery-title">${esc(f.title)}</h3>
+                <blockquote class="gallery-quote">${esc(f.original.slice(0, 36))}${f.original.length > 36 ? "…" : ""}</blockquote>
+                <p class="gallery-takeaway">${esc(f.takeaway || f.modern.slice(0, 42))}</p>
+              </div>
+              <div class="gallery-foot">
+                ${rec
+                  ? `<span class="gallery-vid-tag">▶ 关联切片 ${esc(rec.code)}</span>`
+                  : `<span>${n <= 37 ? "道经" : "德经"}</span>`
+                }
+                <span class="gallery-more">深读 →</span>
+              </div>
+            </button>
+          `;
+        }).join("");
+      }
+
+      function renderChapterIndex() {
+        const q = chapterSearchQuery.trim().toLowerCase();
+        const numQuery = /^\d+$/.test(q) ? Number(q) : null;
+        const cells = [];
+        let matched = 0;
+
+        for (let i = 1; i <= 81; i++) {
+          const feat = D.featuredChapters[i];
+          const hint = D.chapterHints[i] || "";
+          if (q) {
+            const haystack = [
+              String(i),
+              String(i).padStart(2, "0"),
+              `第${i}章`,
+              feat ? `${feat.category || ""} ${feat.title} ${feat.takeaway || ""} ${feat.original} ${feat.modern} ${feat.boundary}` : "",
+              hint
+            ].join(" ").toLowerCase();
+            const isHit = (numQuery !== null && i === numQuery) || haystack.includes(q);
+            if (!isHit) continue;
+          }
+          matched++;
+          cells.push(`
+            <button type="button" class="ch-cell ${feat ? "is-featured" : ""}" data-open-chapter="${i}" data-cursor="${String(i).padStart(2, "0")}" title="${esc(feat ? feat.title : hint)}">
+              <span>${String(i).padStart(2, "0")}</span>
+              ${feat ? `<span class="ch-tag">${esc(feat.title.slice(0, 4))}</span>` : ""}
+            </button>
+          `);
+        }
+
+        if (cells.length === 0) {
+          chGrid.innerHTML = `<div class="paper-empty">未找到与「${esc(chapterSearchQuery)}」匹配的章节，试试输入章号（如 23）或“不争 / 水 / 知止 / 风”。</div>`;
+        } else {
+          chGrid.innerHTML = cells.join("");
+        }
+        chSearchMeta.textContent = q
+          ? `匹配 ${matched} / 81 章`
+          : `共 81 章 · 已精读 ${featuredNums.length} 章`;
+        chSearchClear.classList.toggle("is-show", q.length > 0);
+      }
+
+      function switchChapterView(view) {
+        const isGallery = view === "gallery";
+        tabGallery.classList.toggle("is-active", isGallery);
+        tabGallery.setAttribute("aria-selected", String(isGallery));
+        tabIndex.classList.toggle("is-active", !isGallery);
+        tabIndex.setAttribute("aria-selected", String(!isGallery));
+        chGalleryView.classList.toggle("paper-view-hidden", !isGallery);
+        chIndexView.classList.toggle("paper-view-hidden", isGallery);
+        chCatBar.classList.toggle("paper-view-hidden", !isGallery);
+        if (!isGallery) renderChapterIndex();
+      }
+
+      tabGallery.addEventListener("click", () => switchChapterView("gallery"));
+      tabIndex.addEventListener("click", () => switchChapterView("index"));
+      chCatBar.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-ch-cat]");
+        if (!btn) return;
+        activeChCategory = btn.getAttribute("data-ch-cat");
+        renderChapterCats();
+        renderChapterGallery();
+      });
+      chSearchInput.addEventListener("input", () => {
+        chapterSearchQuery = chSearchInput.value || "";
+        renderChapterIndex();
+      });
+      chSearchClear.addEventListener("click", () => {
+        chSearchInput.value = "";
+        chapterSearchQuery = "";
+        renderChapterIndex();
+        chSearchInput.focus();
+      });
+
+      renderChapterCats();
+      renderChapterGallery();
+      renderChapterIndex();
+
+      /* ---------------- 9. 渲染 04 问 · 现实两难决策镜（思辨札记卡） ---------------- */
       function renderOracle(rule) {
         const rec = findShortById(rule.shortId);
         document.getElementById("oracleResult").innerHTML = `
           <div>
-            <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;color:var(--gold);margin-bottom:12px;">${esc(rule.chapter)}</div>
-            <div class="oracle-classic">“${esc(rule.classic)}”</div>
+            <div class="oracle-note-head">
+              <span class="oracle-note-title">思辨札记 · ${esc(rule.chapter)}</span>
+              <span class="seal-dot" aria-hidden="true">镜</span>
+            </div>
+            <div class="oracle-classic" style="margin-top:20px;">“${esc(rule.classic)}”</div>
             <p class="oracle-question" style="margin-top:16px;">${esc(rule.question)}</p>
           </div>
           <div class="oracle-boundary">
             <strong style="color:#F4A298;">反证边界：</strong>${esc(rule.boundary)}
           </div>
           ${rec ? `
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--hairline);">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--hairline);">
               <div style="font-size:12.5px;color:var(--muted);">推荐同看：<span style="color:var(--ink);">${esc(rec.code)} · ${esc(rec.title)}</span></div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="button" class="btn btn-sm btn-gold" data-play-short="${esc(rec.id)}">${rec.bvid ? "直接观看 ▶" : "查看详情"}</button>
-                <button type="button" class="btn btn-sm" id="copyOracleBtn">复制这一问</button>
+                <button type="button" class="btn btn-sm btn-gold" data-play-short="${esc(rec.id)}">${rec.bvid ? "观看切片 ▶" : "查看详情"}</button>
+                <button type="button" class="btn btn-sm" id="copyOracleBtn">复制札记</button>
                 <a class="btn btn-sm" href="${esc(D.brand.formUrl)}" target="_blank" rel="noopener noreferrer">留笺 ↗</a>
               </div>
             </div>
@@ -2835,41 +3640,31 @@
         });
       });
 
-      /* ---------------- 10. 渲染 05 席 · 100 位同行者 & 四端二维码矩阵 ---------------- */
-      const voicesGrid = document.getElementById("voicesGrid");
-      const seatDetail = document.getElementById("seatDetail");
-      const seatHtml = [];
-      for (let i = 1; i <= 100; i++) {
-        const v = D.voices[i];
-        seatHtml.push(`<button type="button" class="seat-dot ${v ? "is-lit" : ""}" data-seat="${i}" aria-label="第${i}席">${String(i).padStart(2, "0")}</button>`);
-      }
-      voicesGrid.innerHTML = seatHtml.join("");
+      /* ---------------- 10. 渲染 05 席 · 深圳茶桌语录墙 & 四端二维码矩阵 ---------------- */
+      const voiceEntries = Object.keys(D.voices).map(Number).sort((a, b) => a - b);
+      const seatCount = voiceEntries.length;
+      document.getElementById("seatProgressBar").innerHTML = `
+        <div class="seat-progress-meta">
+          <span class="seat-progress-num">${String(seatCount).padStart(2, "0")} / 100 席已入座</span>
+          <span style="font-size:13px;color:var(--muted);">持续邀请深圳实干者围桌共读</span>
+        </div>
+        <div class="seat-progress-track" aria-label="入座进度 ${seatCount}%">
+          <div class="seat-progress-fill" style="width:${Math.max(4, Math.min(100, seatCount))}%;"></div>
+        </div>
+      `;
 
-      function showSeat(n) {
+      document.getElementById("voicesCardsGrid").innerHTML = voiceEntries.map((n, idx) => {
         const v = D.voices[n];
-        if (v) {
-          seatDetail.innerHTML = `
-            <div>
-              <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;color:var(--gold);margin-bottom:4px;">SEAT ${String(n).padStart(3, "0")} · ${esc(v.name)} · ${esc(v.tag)}</div>
-              <div style="font-family:var(--font-serif);font-size:19px;color:var(--ink);">“${esc(v.line)}”</div>
+        return `
+          <article class="voice-quote-card stagger-item" style="--d:${idx * 50}ms;">
+            <p class="voice-quote-text">“${esc(v.line)}”</p>
+            <div class="voice-quote-foot">
+              <span class="voice-quote-name">${esc(v.name)}</span>
+              <span>SEAT ${String(n).padStart(3, "0")} · ${esc(v.tag)}</span>
             </div>
-            <span style="font-family:var(--font-mono);font-size:11px;color:var(--muted);">已点亮 ${Object.keys(D.voices).length} / 100 席</span>
-          `;
-        } else {
-          seatDetail.innerHTML = `
-            <div>
-              <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;color:var(--muted);margin-bottom:4px;">SEAT ${String(n).padStart(3, "0")} · 虚席以待</div>
-              <div style="font-family:var(--font-serif);font-size:18px;color:var(--ink-soft);">这一支麦，留给正在深圳认真做事的你。</div>
-            </div>
-            <a class="btn btn-gold btn-sm" href="${esc(D.brand.formUrl)}" target="_blank" rel="noopener noreferrer">申请此席 · 留笺 ↗</a>
-          `;
-        }
-      }
-      showSeat(1);
-      voicesGrid.addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-seat]");
-        if (btn) showSeat(Number(btn.getAttribute("data-seat")));
-      });
+          </article>
+        `;
+      }).join("");
 
       const EXT_ICON = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>';
       const COPY_ICON = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
@@ -2948,7 +3743,7 @@
             </div>
             <div class="analysis-box is-boundary">
               <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;color:#F4A298;margin-bottom:10px;">边界与反证</div>
-              <p style="font-size:14.5px;color:var(--ink);line-height:1.82;">${esc(th.boundary)}</p>
+              <p style="font-size:14.5px;color:var(--ink);line-height:1.82;">${esc(String(th.boundary || "").replace(/^反证边界（何时不成立）[：:]\s*/, ""))}</p>
             </div>
           </div>
 
@@ -3053,45 +3848,77 @@
         const feat = D.featuredChapters[activeChapterNum];
         const hint = D.chapterHints[activeChapterNum] || "";
         const rec = feat ? findShortById(feat.shortId) : null;
+        const partName = activeChapterNum <= 37 ? "道经 · 上篇" : "德经 · 下篇";
 
         document.getElementById("chapterTopLabel").textContent = `CHAPTER ${String(activeChapterNum).padStart(2, "0")} / 81`;
         document.getElementById("chapterSceneBody").innerHTML = feat ? `
-          <div class="coord-label">道德经 · 第 ${activeChapterNum} 章 · 深度精读</div>
-          <h2 class="display-title">${esc(feat.title)}</h2>
-          <blockquote style="font-family:var(--font-serif);font-size:clamp(22px,3vw,32px);line-height:1.65;color:var(--ink);margin:32px 0;padding-left:20px;border-left:2px solid var(--gold);">
-            “${esc(feat.original)}”
-          </blockquote>
-          <div class="theater-analysis-grid">
-            <div class="analysis-box">
-              <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;color:var(--gold);margin-bottom:10px;">深圳实战转译</div>
-              <p style="font-size:15px;color:var(--ink-soft);line-height:1.85;">${esc(feat.modern)}</p>
+          <div class="chapter-reader-wrap">
+            <div class="coord-label">道德经 · ${partName} · 第 ${activeChapterNum} 章 · ${esc(feat.category || "深度精读")}</div>
+            <h2 class="display-title">${esc(feat.title)}</h2>
+            <blockquote class="chapter-reader-quote">“${esc(feat.original)}”</blockquote>
+            <div class="chapter-reader-box">
+              <div class="box-label">深圳实战转译</div>
+              <p class="chapter-reader-note">${esc(feat.modern)}</p>
             </div>
-            <div class="analysis-box is-boundary">
-              <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;color:#F4A298;margin-bottom:10px;">反证边界</div>
-              <p style="font-size:15px;color:var(--ink);line-height:1.85;">${esc(feat.boundary)}</p>
+            <div class="chapter-reader-box is-boundary">
+              <div class="box-label">反证边界</div>
+              <p class="chapter-reader-note">${esc(String(feat.boundary || "").replace(/^反证边界[：:]\s*/, ""))}</p>
+            </div>
+            ${rec ? `
+              <div class="chapter-video-link-card">
+                <div>
+                  <div style="font-family:var(--font-mono);font-size:10.5px;opacity:0.75;margin-bottom:4px;">关联人物对谈</div>
+                  <div style="font-family:var(--font-serif);font-size:19px;">${esc(rec.code)} · ${esc(rec.title)}</div>
+                </div>
+                <button type="button" class="btn btn-gold btn-sm btn-reader-primary" data-play-short="${esc(rec.id)}">${rec.bvid ? "播放相关视频 ▶" : "查看切片详情"}</button>
+              </div>
+            ` : ""}
+          </div>
+        ` : `
+          <div class="chapter-reader-wrap">
+            <div class="coord-label">道德经 · ${partName} · 第 ${activeChapterNum} 章</div>
+            <h2 class="display-title">第 ${activeChapterNum} 章</h2>
+            <blockquote class="chapter-reader-quote">“${esc(hint || "大道至简，随深圳茶桌共读持续录入。")}”</blockquote>
+            <div class="chapter-reader-box">
+              <div class="box-label">共读说明</div>
+              <p class="chapter-reader-note">
+                本章已收录经典名句，对应的「深圳实战转译 × 反证边界 × 现场对谈切片」将随每周共读持续编纂更新。欢迎带一个真实两难问题来到深圳茶桌，一起拆解这一章。
+              </p>
+            </div>
+            <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;">
+              <a class="btn btn-gold btn-sm btn-reader-primary" href="${esc(D.brand.formUrl)}" target="_blank" rel="noopener noreferrer">带问题报名深圳共读 ↗</a>
+              <button type="button" class="btn btn-sm" data-close-scene="chapterScene" style="color:inherit;border-color:currentColor;opacity:0.75;">返回精选深读长廊</button>
             </div>
           </div>
-          ${rec ? `
-            <div style="margin-top:40px;padding:24px;border:1px solid var(--hairline-strong);background:rgba(12,16,21,0.75);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
-              <div>
-                <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--gold);margin-bottom:4px;">关联人物对谈</div>
-                <div style="font-family:var(--font-serif);font-size:19px;">${esc(rec.code)} · ${esc(rec.title)}</div>
-              </div>
-              <button type="button" class="btn btn-gold btn-sm" data-play-short="${esc(rec.id)}">${rec.bvid ? "播放相关视频 ▶" : "查看切片详情"}</button>
-            </div>
-          ` : ""}
-        ` : `
-          <div class="coord-label">道德经 · 第 ${activeChapterNum} 章</div>
-          <h2 class="display-title">第 ${activeChapterNum} 章</h2>
-          <blockquote style="font-family:var(--font-serif);font-size:clamp(22px,3vw,32px);line-height:1.65;color:var(--ink);margin:32px 0;padding-left:20px;border-left:2px solid var(--gold);">
-            “${esc(hint || "虚位以待，随深圳共读持续拆解。")}”
-          </blockquote>
-          <p style="font-size:15px;color:var(--muted);line-height:1.85;max-width:640px;">
-            本章的「深圳实战转译 × 反证边界 × 读书会现场切片」将在后续每周共读后持续点亮。你可以先切换上一章/下一章，或返回主线浏览已完成拆解的重点章节。
-          </p>
         `;
         openScene("chapterScene", "space");
       }
+
+      /* 阅读器字号与主题切换（剧场 + 单章） */
+      const theaterSceneEl = document.getElementById("theaterScene");
+      const chapterSceneEl = document.getElementById("chapterScene");
+      const theaterFontToggle = document.getElementById("theaterFontToggle");
+      const chapterFontToggle = document.getElementById("chapterFontToggle");
+      const chapterThemeToggle = document.getElementById("chapterThemeToggle");
+      let isLargeText = false;
+      let isPaperTheme = true;
+
+      function syncReaderPrefs() {
+        theaterSceneEl.classList.toggle("is-large-text", isLargeText);
+        chapterSceneEl.classList.toggle("is-large-text", isLargeText);
+        theaterFontToggle.classList.toggle("is-active", isLargeText);
+        chapterFontToggle.classList.toggle("is-active", isLargeText);
+        theaterFontToggle.textContent = isLargeText ? "大字 / 还原" : "标准 / 大字";
+        chapterFontToggle.textContent = isLargeText ? "大字 / 还原" : "标准 / 大字";
+
+        chapterSceneEl.classList.toggle("paper-mode", isPaperTheme);
+        chapterThemeToggle.classList.toggle("is-active", !isPaperTheme);
+        chapterThemeToggle.textContent = isPaperTheme ? "宣纸 / 夜读" : "夜读 / 宣纸";
+      }
+      theaterFontToggle.addEventListener("click", () => { isLargeText = !isLargeText; syncReaderPrefs(); });
+      chapterFontToggle.addEventListener("click", () => { isLargeText = !isLargeText; syncReaderPrefs(); });
+      chapterThemeToggle.addEventListener("click", () => { isPaperTheme = !isPaperTheme; syncReaderPrefs(); });
+      syncReaderPrefs();
 
       document.getElementById("chapterPrevBtn").addEventListener("click", () => openChapter(activeChapterNum <= 1 ? 81 : activeChapterNum - 1));
       document.getElementById("chapterNextBtn").addEventListener("click", () => openChapter(activeChapterNum >= 81 ? 1 : activeChapterNum + 1));
